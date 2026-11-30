@@ -55,8 +55,6 @@ sync_skills() { # $1 = dest skills dir — per-skill replace: prunes files remov
     replace_dir "${s%/}" "$1/$(basename "$s")" "$(dirname "$1")/.sync-staging"
   done
   prune_stale_skills "$1"
-  # Plugin/extension-only skills — not vendored in skills/
-  rm -rf "${1:?}/caveman"
 }
 
 sync_rules() { # $1 = dest rules dir — full mirror: rules/ is entirely repo-owned

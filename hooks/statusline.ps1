@@ -1,4 +1,4 @@
-# Statusline: uso da janela de contexto + segmento do caveman.
+# Statusline: uso da janela de contexto.
 # Fonte oficial dos numeros: campo context_window do JSON que o Claude Code manda
 # no stdin da statusLine (docs: code.claude.com/docs/en/statusline.md).
 # Fallback: o transcript JSONL, cujo formato e interno e pode quebrar entre versoes.
@@ -14,11 +14,6 @@ $ClaudeDir = if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { Join-
 
 $In = $null
 try { $In = $Raw | ConvertFrom-Json } catch {}
-
-# segmento caveman (reusa o script existente). Roda neste processo com o session_id ja lido:
-# um powershell filho teria stdin vazio e cairia no flag global .caveman-active.
-$Caveman = Join-Path $ClaudeDir "hooks\caveman-statusline.ps1"
-if (Test-Path $Caveman) { & $Caveman -SessionId ([string]$In.session_id) }
 
 function Write-Seg([string]$Text, [int]$Color) {
     [Console]::Write(" ${Esc}[38;5;${Color}m${Text}${Esc}[0m")

@@ -82,7 +82,7 @@ try {
   Expect "GLOBAL.md lands as ~/.pi/agent/AGENTS.md" (Test-SameFile "GLOBAL.md" "$Agent\AGENTS.md")
   Expect "no package.json in ~/.pi/agent" (-not (Test-Path "$Agent\package.json"))
   Expect "no package.json in ~/.pi/agent/bin" (-not (Test-Path "$Agent\bin\package.json"))
-  Expect "pi extensions are copied" (Test-Path "$Agent\extensions\caveman\index.js")
+  Expect "pi extensions are copied" (Test-Path "$Agent\extensions\opencode\index.ts")
   $piSettings = Get-Content "$Agent\settings.json" -Raw | ConvertFrom-Json
   Expect "a live defaultModel survives the merge" ($piSettings.defaultModel -eq "machine-choice")
   Expect "a pi-owned key survives the merge" ($piSettings.lastChangelogVersion -eq "1.0.0")

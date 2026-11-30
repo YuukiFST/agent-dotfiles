@@ -33,7 +33,7 @@ This file is; the root `CLAUDE.md` only imports it, because by default Claude Co
 
 1. **Find the row.** Match OS and machine to a row above.
    Done when you hold its harness list; a harness outside the row stays unsynced, since an extra one grows a config dir nobody keeps current.
-2. **Install or sync.** A harness in the row not yet set up, or missing a tool (rtk, gh-axi, chrome-devtools-axi, agent-browser, browser-use, and in OpenCode the caveman-lean, ponytail-subagent and goal plugins), gets its setup script from `README.md` § Already cloned (idempotent, also the updater); otherwise run the row's sync command.
+2. **Install or sync.** A harness in the row not yet set up, or missing a tool (rtk, gh-axi, chrome-devtools-axi, agent-browser, browser-use, and in OpenCode the ponytail-subagent and goal plugins), gets its setup script from `README.md` § Already cloned (idempotent, also the updater); otherwise run the row's sync command.
    `all` exists only in `sync-config.ps1`; `sync-config.sh` takes one harness per run.
    The scripts copy the working tree of their own checkout, uncommitted files included, so a checkout on another branch installs that branch: run the sync from a tree at `origin/main`, or tell the user to.
    Done when every command exits 0 and ends with `Config synced (...)`.
@@ -47,7 +47,7 @@ This file is; the root `CLAUDE.md` only imports it, because by default Claude Co
       A snapshot failure means Chrome is missing, not that the repo drifted.
       browser-use reaches the user's Chrome only after a one-time tick at `chrome://inspect/#remote-debugging` and an Allow click; until then a call ends `permission-blocked`, while `browser-use --doctor` checks the install, daemon and browser.
    3. pi only: `pi --version` exits 0, and `show-shot <any png>` renders in the terminal.
-   4. OpenCode only: `node scripts/opencode-plugins.mjs wait` exits 0 and prints `caveman`, `ponytail-subagent` and `local.goal-mode.server`, and `~/.config/opencode/cli.json` lists the goal plugin.
+   4. OpenCode only: `node scripts/opencode-plugins.mjs wait` exits 0 and prints `ponytail-subagent` and `local.goal-mode.server`, and `~/.config/opencode/cli.json` lists the goal plugin.
       One `opencode plugin list` proves nothing: a directory the server has not loaded yet answers with only the goal plugin, ID `-`, so that script polls, with a limit, until the answer settles.
 
 ## What the scripts won't tell you
@@ -59,7 +59,7 @@ Destinations are in `scripts/sync-config.{sh,ps1}`; these are the semantics an e
 - **OpenCode makes every skill a `/name` command by itself,** so no per-skill command file belongs in `~/.config/opencode/commands`: one shadows the native command with a frozen description and outlives its skill, and the sync deletes each file carrying the `generated:opencode-skill-command` marker.
 - **`opencode.json(c)` stays machine-owned:** the setup scripts add only the tracked plugins to `plugins`, and `remove-fff` deletes the retired `mcp.fff` key through `scripts/remove-opencode-mcp.mjs`, whose rewrite drops comments, so the first rewrite keeps the original as `.bak`.
 - **OpenCode 2 splits plugin loading in two files:** `opencode plugin add` writes the server half into `opencode.json(c)`, while the TUI half (sidebar, palette) loads only from `cli.json`, which that CLI never writes. `scripts/add-opencode-tui-plugin.mjs` appends the goal plugin to its `plugins[]` and keeps a `.bak` of the first rewrite, so the machine's theme, keybinds and session keys survive.
-- **A vendored or adapted skill, hook or plugin gets a row in `skills/UPSTREAMS.tsv`,** pinned at the upstream commit it was taken from (a plugin in its own repo, like `YuukiFST/caveman-lean`, is listed by that repo's name); the weekly `upstreams.yml` run reports every row whose upstream moved past its pin in one `upstream-drift` issue, and only the manifest holds pins, except the rtk binary's in `scripts/rtk-pin.txt`.
+- **A vendored or adapted skill, hook or plugin gets a row in `skills/UPSTREAMS.tsv`,** pinned at the upstream commit it was taken from (a plugin in its own repo, like `YuukiFST/ponytail-subagent`, is listed by that repo's name); the weekly `upstreams.yml` run reports every row whose upstream moved past its pin in one `upstream-drift` issue, and only the manifest holds pins, except the rtk binary's in `scripts/rtk-pin.txt`.
 - **`mods/` is copied over, never mirrored:** Claude Code writes each mod's `.claude-plugin/types/` itself, so the repo leaves it out and a file deleted from a repo mod stays on synced machines until removed by hand.
 - **`rules/` is a full mirror** at `~/.claude/rules` on every harness, because GLOBAL.md's pointers hardcode that path; a file written there by hand is gone on the next sync.
 - **The commit gate runs from a live copy:** the sync mirrors `git-hooks/` (minus its `test-*` files) to `~/.claude/git-hooks` and points the global `core.hooksPath` there, so the gate never follows a checkout's branch or dies with a removed worktree; a hook edit reaches the machine only through a sync.
@@ -74,4 +74,4 @@ Destinations are in `scripts/sync-config.{sh,ps1}`; these are the semantics an e
   The `./rtk` row of `skills/UPSTREAMS.tsv` tracks the CHANGELOG `rtk/config.toml` was reviewed against: move it to the same release in that change once the config holds for it.
 - **`CODING_STANDARDS.md` and `PROMPT_ENGINEERING.md` sit outside `rules/` on purpose:** Claude Code auto-loads every `rules/*.md` in every session and subagent, and these files are disclosed, read only when a pointer fires (in `GLOBAL.md` and `rules/prompting.md`).
 - **Assume CRLF on a Windows checkout:** `.gitattributes` pins LF only for `*.sh` and `bin/*`, so make multi-line edits with Edit, never an LF-anchored script, and compare files by blob hash (`git hash-object`).
-- **Git Bash rewrites slash-leading arguments:** `/caveman off` reaches a native CLI as `C:/Program Files/Git/caveman off`, which can pass a test falsely, so send such arguments from PowerShell or with `MSYS_NO_PATHCONV=1`.
+- **Git Bash rewrites slash-leading arguments:** `/goal off` reaches a native CLI as `C:/Program Files/Git/goal off`, which can pass a test falsely, so send such arguments from PowerShell or with `MSYS_NO_PATHCONV=1`.
