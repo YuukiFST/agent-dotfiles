@@ -17,9 +17,8 @@ if (Get-Command claude -ErrorAction SilentlyContinue) {
     Invoke-Native claude plugin marketplace remove caveman-lean
   }
 }
-# Exits 0 and says "is not configured" when the plugin is already gone.
 if (Get-Command opencode -ErrorAction SilentlyContinue) {
-  Invoke-Native opencode plugin remove github:YuukiFST/caveman-lean | Out-Null
+  Invoke-Native node "$PSScriptRoot\remove-opencode-plugin.mjs" github:YuukiFST/caveman-lean
 }
 
 $extension = Join-Path $env:USERPROFILE ".pi\agent\extensions\caveman"

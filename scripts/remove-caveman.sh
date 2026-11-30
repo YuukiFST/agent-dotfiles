@@ -16,9 +16,8 @@ if command -v claude >/dev/null; then
     claude plugin marketplace remove caveman-lean
   fi
 fi
-# Exits 0 and says "is not configured" when the plugin is already gone.
 if command -v opencode >/dev/null; then
-  opencode plugin remove github:YuukiFST/caveman-lean >/dev/null
+  node "$(dirname "$0")/remove-opencode-plugin.mjs" github:YuukiFST/caveman-lean
 fi
 rm -rf "$HOME/.pi/agent/extensions/caveman"
 rm -f "$HOME/.claude/hooks/caveman-statusline.sh" "$HOME/.claude/hooks/caveman-statusline.ps1"
