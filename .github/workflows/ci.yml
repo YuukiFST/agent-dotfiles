@@ -51,7 +51,7 @@ jobs:
       # Skill scripts sit one or two levels deep (skills/<name>/, skills/<name>/scripts/),
       # so find them instead of globbing; a glob that matches nothing is passed literally.
       - name: Shellcheck hooks and scripts
-        run: shellcheck -x --severity=warning git-hooks/*.sh scripts/*.sh hooks/*.sh git-hooks/commit-msg git-hooks/pre-push scripts/show-shot $(find skills -name '*.sh')
+        run: shellcheck -x --severity=warning git-hooks/*.sh scripts/*.sh git-hooks/commit-msg git-hooks/pre-push scripts/show-shot $(find skills -name '*.sh')
 
   sync-git-hooks-windows:
     name: sync-config.ps1 git hooks
