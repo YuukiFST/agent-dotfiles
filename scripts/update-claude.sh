@@ -25,8 +25,6 @@ bash "$(dirname "$0")/install-browser-use.sh" ||
   echo "Note: browser-use install failed (uv-managed Python needs nix-ld on NixOS); see https://github.com/browser-use/browser-harness/blob/main/install.md"
 
 echo "[5/5] Claude Code plugins"
-for p in ponytail-subagent@ponytail-subagent; do
-  claude plugin update "$p" || true
-done
+claude plugin update ponytail-subagent@ponytail-subagent || true
 
 echo "Done. Restart Claude Code to load updated plugins."

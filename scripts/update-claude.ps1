@@ -27,8 +27,6 @@ Write-Host "[4/5] browser-use"
 & "$PSScriptRoot\install-browser-use.ps1"
 
 Write-Host "[5/5] Claude Code plugins"
-foreach ($p in "ponytail-subagent@ponytail-subagent") {
-  Invoke-Native claude plugin update $p
-}
+Invoke-Native claude plugin update ponytail-subagent@ponytail-subagent
 
 Write-Host "Done. Restart Claude Code to load updated plugins."
