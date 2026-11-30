@@ -34,6 +34,7 @@ rtk init -g --agent pi --auto-patch
 
 echo "[3/4] pi agent config (extensions + packages from pi/)"
 bash "$(dirname "$0")/sync-config.sh" pi
+bash "$(dirname "$0")/remove-caveman.sh"
 
 echo "[4/4] done"
 

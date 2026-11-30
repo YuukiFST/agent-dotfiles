@@ -156,11 +156,6 @@ jobs:
         with:
           node-version: "22"
 
-      # statusline.ps1 once ran the caveman segment in a child powershell with empty stdin,
-      # so every window showed the machine-wide mode instead of its own session's.
-      - name: Run caveman session-mode regression test
-        run: node scripts/test-statusline-regression-caveman-session-mode.cjs
-
       # Herdr showed a session as Done while its background shell or agent still ran.
       - name: Run background-tasks regression test
         run: node scripts/test-statusline-regression-background-tasks.cjs

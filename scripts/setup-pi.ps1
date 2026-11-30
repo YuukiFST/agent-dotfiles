@@ -32,6 +32,7 @@ Write-Host "[2/3] rtk"
 
 Write-Host "[3/3] pi agent config (AGENTS.md + skills + extensions + packages from pi/)"
 & "$PSScriptRoot\sync-config.ps1" pi
+& "$PSScriptRoot\remove-caveman.ps1"
 
 Write-Host @"
 
