@@ -16,6 +16,7 @@ import { SilentAgents } from "./silent.js";
 import { alertLight, alertOf, alertOrb } from "./attention.js";
 import { FinishGlow } from "./finish-glow.js";
 import { followFocusRequests } from "./focus-follow.js";
+import { orchestratorSpace } from "./orchestrator-space.js";
 
 
 const clean = (s) => (s ?? "").replace(/^[^\p{L}\p{N}]+/u, "").trim();
@@ -221,7 +222,10 @@ export default class Agents extends View {
     const side = new Set(sideList());
     const collapsed = narrow();
     const sort = sortOf();
-    let list = this.finishGlow.apply(withBackground(this.silent.with(agents()), this.contexts), Date.now());
+    // { "hideOrchestrator": true }: the Sessions sidebar, whose Orchestration tab shows that space.
+    const hidden = props()?.hideOrchestrator ? orchestratorSpace()?.id : null;
+    const listed = hidden ? agents().filter((a) => a.space !== hidden) : agents();
+    let list = this.finishGlow.apply(withBackground(this.silent.with(listed), this.contexts), Date.now());
     this.clock.watch(list, cx);
     this.listed = new Map(list.map((a) => [a.address, a.status]));
     const all = terminals();
