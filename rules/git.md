@@ -35,7 +35,9 @@ Scope the confirmation to what is actually risky — who else is standing on the
 - pushing tags, or anything that triggers a release or deploy
 - the first push of a branch to a repo you do not own
 
-Uncertain whether a branch is shared? Ask. The rule narrows the confirmation, it does not remove it: no path exists where an agent writes to `main` unattended.
+**Personal repos are the exception:** in a repository owned by the user's GitHub account `YuukiFST` (`github.com/YuukiFST/*`), push to `main` without asking; the user granted it as standing permission. Force-push and tags still ask. The hook `hooks/guard-main-push.js` denies a push to `main`/`master` on any other owner.
+
+Uncertain whether a branch is shared? Ask. The rule narrows the confirmation, it does not remove it: outside `YuukiFST` repos, no path exists where an agent writes to `main` unattended.
 The one standing yes is `/git-workflow` (§5): invoking it approves merging the PR that run opened and deleting the branches it finds dead, never a release or deploy.
 
 Two prohibitions that hold regardless:
