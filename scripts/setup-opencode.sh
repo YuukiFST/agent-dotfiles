@@ -20,7 +20,7 @@ rtk init -g --opencode --hook-only
 # Again, now that rtk is on PATH: the sync writes rtk/config.toml where `rtk config` points.
 bash "$(dirname "$0")/sync-config.sh" opencode >/dev/null
 
-echo "[4/7] OpenCode plugins (caveman-lean, ponytail-subagent, goal mode)"
+echo "[4/7] OpenCode plugins (ponytail-subagent, goal mode)"
 node "$(dirname "$0")/opencode-plugins.mjs" install
 # OpenCode 2 loads a plugin's TUI half (sidebar, palette) only from cli.json, which `plugin add`
 # never writes. Same run, idempotent, and it keeps the machine's theme/keybinds.
@@ -33,8 +33,9 @@ echo "[6/7] browser-use"
 bash "$(dirname "$0")/install-browser-use.sh" ||
   echo "Note: browser-use install failed (uv-managed Python needs nix-ld on NixOS); see https://github.com/browser-use/browser-harness/blob/main/install.md"
 
-echo "[7/7] fff MCP (retired, unregister)"
+echo "[7/7] fff MCP and caveman (retired, remove)"
 bash "$(dirname "$0")/remove-fff.sh"
+bash "$(dirname "$0")/remove-caveman.sh"
 
 cat <<'EOF'
 

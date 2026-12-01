@@ -51,7 +51,7 @@ jobs:
       # Skill scripts sit one or two levels deep (skills/<name>/, skills/<name>/scripts/),
       # so find them instead of globbing; a glob that matches nothing is passed literally.
       - name: Shellcheck hooks and scripts
-        run: shellcheck -x --severity=warning git-hooks/*.sh scripts/*.sh hooks/*.sh git-hooks/commit-msg git-hooks/pre-push scripts/show-shot $(find skills -name '*.sh')
+        run: shellcheck -x --severity=warning git-hooks/*.sh scripts/*.sh git-hooks/commit-msg git-hooks/pre-push scripts/show-shot $(find skills -name '*.sh')
 
   sync-git-hooks-windows:
     name: sync-config.ps1 git hooks
@@ -155,11 +155,6 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "22"
-
-      # statusline.ps1 once ran the caveman segment in a child powershell with empty stdin,
-      # so every window showed the machine-wide mode instead of its own session's.
-      - name: Run caveman session-mode regression test
-        run: node scripts/test-statusline-regression-caveman-session-mode.cjs
 
       # Herdr showed a session as Done while its background shell or agent still ran.
       - name: Run background-tasks regression test

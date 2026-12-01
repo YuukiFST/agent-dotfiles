@@ -16,8 +16,9 @@ rtk init -g --hook-only
 # Again, now that rtk is on PATH: the sync writes rtk/config.toml where `rtk config` points.
 "$(dirname "$0")/sync-config.sh" claude >/dev/null
 
-echo "[3/6] fff MCP (retired, unregister)"
+echo "[3/6] fff MCP and caveman (retired, remove)"
 bash "$(dirname "$0")/remove-fff.sh"
+bash "$(dirname "$0")/remove-caveman.sh"
 
 echo "[4/6] gh-axi + chrome-devtools-axi + agent-browser"
 npm install -g gh-axi chrome-devtools-axi agent-browser
@@ -27,10 +28,9 @@ bash "$(dirname "$0")/install-browser-use.sh" ||
   echo "Note: browser-use install failed (uv-managed Python needs nix-ld on NixOS); see https://github.com/browser-use/browser-harness/blob/main/install.md"
 
 echo "[6/6] Plugins"
-for m in YuukiFST/caveman-lean anthropics/claude-plugins-official YuukiFST/ponytail-subagent; do
+for m in anthropics/claude-plugins-official YuukiFST/ponytail-subagent; do
   claude plugin marketplace add "$m" || true
 done
-claude plugin install caveman-lean@caveman-lean || true
 claude plugin install ponytail-subagent@ponytail-subagent || true
 
 case ":$PATH:" in *":$bin:"*) ;; *) echo "Note: add $bin to PATH";; esac

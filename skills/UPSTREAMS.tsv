@@ -83,7 +83,4 @@ yuu-mode	cursor/plugins	pstack/skills/poteto-mode	c742dd6
 ./rtk	rtk-ai/rtk	CHANGELOG.md	a1484ce	master
 ./mods/quiet-tools	kunchenguid/firstmate	.claude/mods/firstmate-calm	c6b6232
 ./mods/quiet-tools	0xSero/ascii-art	scripts/photo_dots.py	0968699
-YuukiFST/caveman-lean	JuliusBrussee/caveman	src/hooks	af560e1
-YuukiFST/caveman-lean	JuliusBrussee/caveman	skills/caveman	d262ab3
-YuukiFST/caveman-lean	JuliusBrussee/caveman	src/plugins/opencode	4cfa054
 YuukiFST/ponytail-subagent	DietrichGebert/ponytail	skills/ponytail/SKILL.md	09c434a

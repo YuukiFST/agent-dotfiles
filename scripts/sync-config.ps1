@@ -64,10 +64,6 @@ function Remove-StaleSkills($Dest) {
       if (Test-Path $stale) { Remove-Item $stale -Recurse -Force }
     }
   }
-
-  # caveman is pruned by sync-config.sh but NOT here: on Windows the Claude Code plugin owns
-  # ~/.claude/skills/caveman and OpenCode owns ~/.config/opencode/skills/caveman — this script
-  # would delete skills it never installed.
 }
 
 # Replaces dir $Dest with a copy of dir $Src: the copy lands in staging dir $Stage on the same

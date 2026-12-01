@@ -20,7 +20,6 @@ case "$1 $2" in
       printf 'ID  VERSION  SOURCE\n-   0.1.95   %s\n' "$goal"
     else
       printf 'ID                      VERSION  SOURCE\n'
-      printf 'caveman                 d9253c7  github:YuukiFST/caveman-lean\n'
       printf 'local.goal-mode.server  0.1.95   %s\n' "$goal"
       printf 'ponytail-subagent       f91ed2a  github:YuukiFST/ponytail-subagent\n'
     fi
@@ -45,10 +44,8 @@ chmod +x "$WORK/bin/opencode"
 export PATH="$WORK/bin:$PATH" OPENCODE_PLUGINS_POLL_MS=0
 
 cat > "$WORK/expected-log" <<'LOG'
-add github:YuukiFST/caveman-lean
 add github:YuukiFST/ponytail-subagent
 add @prevalentware/opencode-goal-plugin
-update github:YuukiFST/caveman-lean
 update github:YuukiFST/ponytail-subagent
 update @prevalentware/opencode-goal-plugin
 LOG
@@ -74,7 +71,6 @@ calls() { cat "$STUB_STATE/calls"; }
 # diretório novo. Só aparece `@prevalentware/opencode-goal-plugin`, com ID `-`."
 run 2 wait
 expect "cold directory: wait exits 0 with everything installed" test "$code" -eq 0
-expect "cold directory: the final answer lists caveman" contains "$WORK/out" "caveman "
 expect "cold directory: the final answer lists ponytail-subagent" contains "$WORK/out" "ponytail-subagent "
 expect "cold directory: the final answer lists the goal plugin's server half" contains "$WORK/out" "local.goal-mode.server"
 expect "cold directory: one complete answer is not enough, it must repeat" test "$(calls)" -eq 4
@@ -84,7 +80,7 @@ expect "warm directory: wait exits 0" test "$code" -eq 0
 
 run 1000 wait
 expect "never settles: exits 1 instead of hanging" test "$code" -eq 1
-expect "never settles: names the missing plugin" contains "$WORK/out" "github:YuukiFST/caveman-lean"
+expect "never settles: names the missing plugin" contains "$WORK/out" "github:YuukiFST/ponytail-subagent"
 expect "never settles: stops at the attempt limit" test "$(calls)" -eq 60
 
 # Reported: "`opencode plugin update github:YuukiFST/caveman-lean` falhou com `Plugin is not
