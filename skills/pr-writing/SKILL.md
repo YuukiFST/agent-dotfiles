@@ -27,6 +27,8 @@ Most readers stop early, so put what matters first:
 
 A repository's pull request template keeps its shape; fit these parts into it.
 
+Every PR carries a `Risk: low|medium|high` line with its reason, read by `pr-babysit`: low is docs, tests or a feature behind a flag that stays off; medium is build scripts, CI or config; high is data loss, secrets, auth or turning a flag on.
+
 Two additions, when they apply:
 
 - **Tests:** a PR adding tests lists each one with its source (global CODING_STANDARDS.md, "Human authority"), so the reviewer settles the expected behavior before reading the code.
@@ -47,7 +49,7 @@ A later push reruns the check and updates the body.
 | New API or feature | The code someone would write to use it. A pure addition has no "before": show it on its own. |
 | Anything else | A small table, a diagram, or an HTML page comparing both versions. |
 
-Capture browser evidence with `browser-harness`.
+Capture browser evidence with `browser-use`.
 Attach it with `gh pr create --attach '<file>#<alt>'` or `gh pr edit <n> --attach`; gh-axi has no attach flag.
 
 No runnable check: write **Not verified** and why.

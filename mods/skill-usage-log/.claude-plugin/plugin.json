@@ -1,0 +1,5 @@
+{
+  "name": "skill-usage-log",
+  "version": "0.1.0",
+  "description": "Log every skill load to ~/.claude/skill-usage and report the counts with /skill-usage"
+}

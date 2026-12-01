@@ -72,3 +72,9 @@ security-review
 security-bounty-hunter
 # The rewritten helmsman plans through decision packets; a page restating it would drift.
 helmsman-explain
+# Folded into perf-ratchet, which now owns launch measurement and techniques (launch.md).
+optimizing-startup
+# Renamed to browser-use with the CLI: browser-harness is now the engine inside browser-use.
+browser-harness
+# Retired with the caveman-lean plugin: GLOBAL.md's concision rule measured the same output length.
+caveman

@@ -111,7 +111,6 @@
     "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\tisao\\.claude\\hooks\\statusline.ps1\""
   },
   "enabledPlugins": {
-    "caveman-lean@caveman-lean": true,
     "pr-review-toolkit@claude-plugins-official": true,
     "hookify@claude-plugins-official": true,
     "ponytail-subagent@ponytail-subagent": true,
@@ -119,12 +118,6 @@
     "typescript-lsp@claude-plugins-official": false
   },
   "extraKnownMarketplaces": {
-    "caveman-lean": {
-      "source": {
-        "source": "github",
-        "repo": "YuukiFST/caveman-lean"
-      }
-    },
     "claude-plugins-official": {
       "source": {
         "source": "github",

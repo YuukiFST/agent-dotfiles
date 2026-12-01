@@ -71,10 +71,8 @@ A casual question or one-line answer gets answered directly, with no route line,
 | Pin down domain terms, record an architecture decision | `domain-modeling` |
 | Settle a design or behavior question with a throwaway build | `prototype` |
 | A whole new project from a loose idea, or a feature too big for one session | `helmsman` |
-| Slow web page, Core Web Vitals, Lighthouse score | `web-perf` |
-| Slow desktop app launch | `optimizing-startup` |
-| Any other measured slowness | `playbooks/perf-issue.md` |
-| Performance baselines that must never regress, or a project with `.perf/ratchet.json` | `perf-ratchet` |
+| Slow CI, PR checks that take too long, "make CI faster" | `playbooks/ci-speed.md` |
+| Anything slow, laggy, janky or heavy on web, desktop, CLI or service, performance baselines that must never regress, or a project with `.perf/ratchet.json` | `perf-ratchet`, which pulls `web-perf` to diagnose a web page and `playbooks/perf-issue.md` for the fix loop |
 
 ### Review
 
@@ -82,7 +80,7 @@ A casual question or one-line answer gets answered directly, with no route line,
 |------|-------|
 | Review a diff, branch or PR; "what could this break" | `interrogate` |
 | Review Rust code for idiom, API design, error handling or safety | `rust-review` |
-| Write, change or audit tests | `test-audit` |
+| Write, change, audit or prune tests | `test-audit` |
 | Audit existing stateful code: map its state machines, find invalid states or transitions it reaches under retries or concurrency | `playbooks/state-machine-audit.md` |
 | Agents keep repeating the same mistakes in a repo; make each class impossible | `correct` |
 | Agents keep repeating the same lookups and commands in a repo; give them one CLI | `agent-cli` |
@@ -98,6 +96,7 @@ A casual question or one-line answer gets answered directly, with no route line,
 | Make prose read less AI-written, or audit a draft | `ai-tells` |
 | New marketing copy, titles, microcopy, CTAs, LinkedIn or strategic blog posts | `ai-copywriter` |
 | Docs, RFCs, readmes or other technical prose | `technical-writing` |
+| Article built only from verbatim Wikipedia sentences, credited under CC BY-SA | `wiki-collage` |
 | A pull request description | `pr-writing` |
 | Improve a project `CLAUDE.md` from its own session transcripts | `backpass` |
 | A skill, `AGENTS.md` or `CLAUDE.md` | `writing-for-agents` |
@@ -108,7 +107,8 @@ A casual question or one-line answer gets answered directly, with no route line,
 | Task | Route |
 |------|-------|
 | Ship a change end to end (issue, PR, review, merge, cleanup) when the user invoked `/git-workflow` | `git-workflow` |
-| Drive a web page in a real browser | `browser-harness` |
+| Keep open PRs moving on a timer: red pipelines, conflicts, review feedback, merge questions | `pr-babysit` |
+| Drive a web page in a real browser | `browser-use` |
 | Performance trace, Lighthouse audit or DevTools debugging of a page | `chrome-devtools-axi` |
 | Give a project a scripted verify-<app> skill | `create-verification-skill` |
 | Audit or refresh a verify-<app> skill and its feature map | `maintain-verification-skill` |
@@ -123,7 +123,7 @@ A casual question or one-line answer gets answered directly, with no route line,
 
 - **Observe before you ask.** A "which approach" fork whose answer you could see by running something (behavior, timing, layout, output) gets a `prototype` or a quick run, and the result decides.
   Ask the user only for a product or preference call no experiment settles.
-- **Verify on the surface the user touches.** A project skill under `.claude/skills/verify-*` comes first; otherwise `browser-harness` for web UIs, a real CLI run, or `curl` for a service.
+- **Verify on the surface the user touches.** A project skill under `.claude/skills/verify-*` comes first; otherwise `browser-use` for web UIs, a real CLI run, or `curl` for a service.
   A web run passes when the flow completes and, on each page it visits, no console error shows that a run of the same flow, captured before the first edit or from a worktree at the base ref, did not show, and no request fails or repeats unless the flow means it to.
   An inconclusive run or a run on the wrong surface is not a pass: report it as such.
 - **Contested or risky change:** `interrogate` before it ships.

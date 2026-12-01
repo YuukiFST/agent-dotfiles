@@ -19,21 +19,22 @@ Write-Host "[3/7] rtk (+ OpenCode plugin)"
 # Again, now that rtk is on PATH: the sync writes rtk/config.toml where `rtk config` points.
 & "$PSScriptRoot\sync-config.ps1" opencode | Out-Null
 
-Write-Host "[4/7] OpenCode plugins (caveman-lean, ponytail-subagent, goal mode)"
+Write-Host "[4/7] OpenCode plugins (ponytail-subagent, goal mode)"
 node "$PSScriptRoot\opencode-plugins.mjs" install
 if ($LASTEXITCODE -ne 0) { throw "OpenCode plugin step failed, see the error above" }
 # OpenCode 2 loads a plugin's TUI half (sidebar, palette) only from cli.json, which `plugin add`
 # never writes. Same run, idempotent, and it keeps the machine's theme/keybinds.
 Invoke-Native node "$PSScriptRoot\add-opencode-tui-plugin.mjs" "@prevalentware/opencode-goal-plugin"
 
-Write-Host "[5/7] gh-axi + chrome-devtools-axi"
-Invoke-Native npm install -g gh-axi chrome-devtools-axi
+Write-Host "[5/7] gh-axi + chrome-devtools-axi + agent-browser"
+Invoke-Native npm install -g gh-axi chrome-devtools-axi agent-browser
 
-Write-Host "[6/7] browser-harness"
-& "$PSScriptRoot\install-browser-harness.ps1"
+Write-Host "[6/7] browser-use"
+& "$PSScriptRoot\install-browser-use.ps1"
 
-Write-Host "[7/7] fff MCP (retired, unregister)"
+Write-Host "[7/7] fff MCP and caveman (retired, remove)"
 & "$PSScriptRoot\remove-fff.ps1"
+& "$PSScriptRoot\remove-caveman.ps1"
 
 Write-Host @"
 
