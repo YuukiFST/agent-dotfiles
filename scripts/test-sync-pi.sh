@@ -45,7 +45,7 @@ done
 expect "no package.json in ~/.pi/agent" test ! -e "$agent/package.json"
 expect "no package.json in ~/.pi/agent/bin" test ! -e "$agent/bin/package.json"
 expect "CommonJS launcher runs" node "$agent/bin/pi-launcher.js" --version
-expect "caveman declares its own module type" grep -q '"module"' "$agent/extensions/caveman/package.json"
+expect "an extension declares its own module type" grep -q '"module"' "$agent/extensions/opencode/package.json"
 expect "settings.json packages installed through the launcher" test -s "$PI_STUB_LOG"
 expect "GLOBAL.md lands as ~/.pi/agent/AGENTS.md" cmp -s "$(dirname "$SYNC")/../GLOBAL.md" "$agent/AGENTS.md"
 expect "PROMPT_ENGINEERING.md lands in ~/.claude" cmp -s "$(dirname "$SYNC")/../PROMPT_ENGINEERING.md" "$home/.claude/PROMPT_ENGINEERING.md"

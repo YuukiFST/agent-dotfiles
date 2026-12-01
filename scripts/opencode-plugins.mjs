@@ -11,7 +11,6 @@
 import { spawnSync } from "node:child_process";
 
 const PLUGINS = [
-  "github:YuukiFST/caveman-lean",
   "github:YuukiFST/ponytail-subagent",
   "@prevalentware/opencode-goal-plugin",
 ];

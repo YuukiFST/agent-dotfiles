@@ -76,3 +76,5 @@ helmsman-explain
 optimizing-startup
 # Renamed to browser-use with the CLI: browser-harness is now the engine inside browser-use.
 browser-harness
+# Retired with the caveman-lean plugin: GLOBAL.md's concision rule measured the same output length.
+caveman
