@@ -176,6 +176,24 @@ function Sync-Shared {
   Install-GitHooks
 }
 
+# Claude Code does not load ~/.claude/mods by itself: a mod there runs only when a
+# CLAUDE_CODE_PLUGIN_DIRS entry names its folder. The variable lives in the user
+# environment, not settings.json, which stays a seed. Entries outside the mods dir are kept;
+# entries inside it are rebuilt from the repo, so a mod deleted from the repo stops loading.
+function Register-ClaudeMods($LiveMods) {
+  $current = [Environment]::GetEnvironmentVariable("CLAUDE_CODE_PLUGIN_DIRS", "User")
+  $prefix = $LiveMods.TrimEnd('\') + '\'
+  $kept = @(if ($current) {
+      $current -split ';' | Where-Object { $_ -and -not $_.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase) }
+    })
+  $mods = @(Get-ChildItem "$Repo\mods" -Directory -ErrorAction SilentlyContinue |
+      ForEach-Object { Join-Path $LiveMods $_.Name })
+  $value = (@($kept) + $mods) -join ';'
+  if ($value -eq $current) { return }
+  [Environment]::SetEnvironmentVariable("CLAUDE_CODE_PLUGIN_DIRS", $(if ($value) { $value } else { $null }), "User")
+  Write-Host "  CLAUDE_CODE_PLUGIN_DIRS set for $($mods.Count) mod(s) (new terminals pick it up)"
+}
+
 function Sync-Claude {
   $Claude = Join-Path $UserHome ".claude"
   New-Item -ItemType Directory -Force -Path "$Claude\skills" | Out-Null
@@ -207,6 +225,7 @@ function Sync-Claude {
     New-Item -ItemType Directory -Force -Path $dest | Out-Null
     Copy-Item "$($_.FullName)\*" $dest -Recurse -Force
   }
+  Register-ClaudeMods "$Claude\mods"
 
   # settings.json is a SEED, not a mirror. Claude Code rewrites this file itself (model,
   # effortLevel, theme via /config) and other tools merge into it (herdr adds a SessionStart
