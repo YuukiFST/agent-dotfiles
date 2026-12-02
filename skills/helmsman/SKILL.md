@@ -158,9 +158,9 @@ They will not open tickets.
 **Technical decisions** is for you and may be as technical as it needs to be.
 
 **Where the map, its tickets, the spec, blocking, and frontier queries physically live is tracker-specific.**
-Read the tracker doc's **"Wayfinding operations"** section (`docs/agents/issue-tracker.md` in the repo, written by `/setup-matt-pocock-skills`) and take only the mechanics from it; the labels and sections in this skill are authoritative.
-When the repo's tracker doc lacks that section, read it from the matching template in `setup-matt-pocock-skills/` (`issue-tracker-github.md`, `issue-tracker-gitlab.md`, `issue-tracker-local.md`).
-With no tracker doc at all: a GitHub remote with `gh` signed in uses the GitHub template, and anything else, including a brand-new project in an empty directory, uses the local one.
+Read the tracker doc's **"Wayfinding operations"** section (`docs/agents/issue-tracker.md` in the repo) and take only the mechanics from it; the labels and sections in this skill are authoritative.
+With no tracker doc, create it from the matching template in [trackers/](trackers/) and commit it on the plan branch, so it lands with the plan PR: a GitHub remote with `gh` signed in takes `github.md`, a GitLab remote with `glab` signed in takes `gitlab.md`, and anything else, including a brand-new project in an empty directory, takes `local.md`.
+When the repo's tracker doc exists but lacks that section, read the section from the matching template and leave the repo's doc as it is.
 
 ### The plan pack
 

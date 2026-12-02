@@ -58,7 +58,6 @@ rust-port	morganlinton/BeautifulRust	skills/rust-port	c6f56d2
 rust-review	morganlinton/BeautifulRust	skills/rust-review	3385ca7
 security-audit	cloudflare/security-audit-skill	skills/security-audit	c1c8a8c
 security-audit	gitleaks/gitleaks	config/gitleaks.toml	5f6ec56
-setup-matt-pocock-skills	mattpocock/skills	skills/engineering/setup-matt-pocock-skills	9d775f4
 show-me	humanlayer/skills	plugins/show-me	bba9d13
 skill-diet	nicobailon/skill-diet	skills/skill-diet	b93e147
 stageshow	benjitaylor/skills	stageshow	299140f

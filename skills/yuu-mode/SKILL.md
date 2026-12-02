@@ -115,7 +115,6 @@ A casual question or one-line answer gets answered directly, with no route line,
 | Stop now so the work resumes cleanly later ("stop here", "I need to restart") | `playbooks/pause-safely.md` |
 | Resume a prior session from its id, a handoff note or a pushed branch | `playbooks/session-pickup.md` |
 | Find or install a skill this kit lacks | `find-skills` |
-| Set up a repo's issue tracker and labels for the engineering skills | `setup-matt-pocock-skills` |
 
 ## Non-negotiables
 
