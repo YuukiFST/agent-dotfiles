@@ -80,7 +80,7 @@ yuu-mode	cursor/plugins	pstack/skills/poteto-mode	c742dd6
 ./skills	cursor/plugins	pstack	c742dd6
 ./skills	morganlinton/BeautifulRust	skills	3385ca7
 ./skills	benjitaylor/skills	.	299140f
-./rtk	rtk-ai/rtk	CHANGELOG.md	a1484ce	master
+./rtk	rtk-ai/rtk	CHANGELOG.md	0c9ced9	master
 ./mods/quiet-tools	kunchenguid/firstmate	.claude/mods/firstmate-calm	c6b6232
 ./mods/blast-radius	anthropics/claude-code-playground	claude-code/mods/blast-radius	e9ab132
 ./mods/reflect-mod	BayramAnnakov/claude-reflect	mod	77c3340
