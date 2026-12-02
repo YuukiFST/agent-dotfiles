@@ -12,8 +12,8 @@ $TempHome = Join-Path $Work "home"
 $StubBin = Join-Path $Work "bin"
 $Skills = Join-Path $TempHome ".agents\skills"
 $Rules = Join-Path $TempHome ".claude\rules"
-New-Item -ItemType Directory -Force -Path "$Skills\grilling", $Rules, $StubBin | Out-Null
-Set-Content "$Skills\grilling\SKILL.md" "previous sync"
+New-Item -ItemType Directory -Force -Path "$Skills\research", $Rules, $StubBin | Out-Null
+Set-Content "$Skills\research\SKILL.md" "previous sync"
 Set-Content "$Rules\git.md" "previous sync"
 # rtk config would name a path outside this home (%APPDATA% on Windows).
 Set-Content "$StubBin\rtk.cmd" "@echo Config: $TempHome\rtk\config.toml"
@@ -49,11 +49,11 @@ $savedProfile = $env:USERPROFILE; $savedHome = $env:HOME; $savedPath = $env:PATH
 try {
   Expect "sync whose rules/ copy fails exits non-zero" ((Invoke-SyncWithLocked "rules\git.md") -ne 0)
   Expect "rules/ keeps its previous files" (Test-PreviousSync "$Rules\git.md")
-  Expect "sync whose skill copy fails exits non-zero" ((Invoke-SyncWithLocked "skills\grilling\SKILL.md") -ne 0)
-  Expect "the skill keeps its previous files" (Test-PreviousSync "$Skills\grilling\SKILL.md")
+  Expect "sync whose skill copy fails exits non-zero" ((Invoke-SyncWithLocked "skills\research\SKILL.md") -ne 0)
+  Expect "the skill keeps its previous files" (Test-PreviousSync "$Skills\research\SKILL.md")
   Expect "sync without failures exits 0" ((Invoke-Sync) -eq 0)
   Expect "rules/ converges on the repo copy" ((Get-FileHash "$Rules\git.md").Hash -eq (Get-FileHash "$Repo\rules\git.md").Hash)
-  Expect "the skill converges on the repo copy" ((Get-FileHash "$Skills\grilling\SKILL.md").Hash -eq (Get-FileHash "$Repo\skills\grilling\SKILL.md").Hash)
+  Expect "the skill converges on the repo copy" ((Get-FileHash "$Skills\research\SKILL.md").Hash -eq (Get-FileHash "$Repo\skills\research\SKILL.md").Hash)
   Expect "no staging dir left among the skills" (Test-NoStaging $Skills)
   Expect "no staging dir left in ~/.claude" (Test-NoStaging "$TempHome\.claude")
   Expect "no staging dir left in ~/.agents" (Test-NoStaging "$TempHome\.agents")

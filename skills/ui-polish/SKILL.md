@@ -25,7 +25,8 @@ The references stay upstream on purpose. Copying them into this skill would free
 | Writing: labels, errors, empty states, destructive flows, plurals, locale formatting | `REFS/jakubkrehel-skills/skills/better-writing/` (`patterns.md` has the templates) |
 | Typography: scale, wrapping, tabular nums, truncation | `REFS/jakubkrehel-skills/skills/better-typography/` |
 | Colors: tokens, ramps, measured contrast | `REFS/jakubkrehel-skills/skills/better-colors/` |
-| Polish: concentric radius, optical alignment, surfaces, icons, enter/exit | `REFS/jakubkrehel-skills/skills/better-ui/` |
+| Polish: concentric radius, optical alignment, surfaces, icons | `REFS/jakubkrehel-skills/skills/better-ui/` |
+| Polish motion: icon swaps, enter/exit, press, stagger technique | `REFS/jakubkrehel-skills/skills/better-motion/` (technique only; its values yield to `STANDARDS.md`, except an icon swap's `icon-transitions.md` **Motion**) |
 | Materials: translucent chrome, material weight, vibrancy, scroll edge effects, dim versus separate | `REFS/emilkowalski-skills/skills/apple-design/SKILL.md` (**Materials & depth**); `prefers-reduced-transparency` and vestibular triggers in its **Reduced motion & accessibility** |
 | Motion bar: ten standards, escalation triggers, exact curves and durations | `REFS/emilkowalski-skills/skills/review-animations/` (`STANDARDS.md` has the values) |
 | Motion build: the gate, then the decision order | `REFS/emilkowalski-skills/skills/animate/` (`RECIPES.md` has code) |

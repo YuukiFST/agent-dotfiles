@@ -27,7 +27,7 @@ Set-Content "$Agent\package.json" '{ "type": "module" }'
 Set-Content "$Agent\bin\package.json" '{ "type": "commonjs" }'
 Set-Content "$Agent\settings.json" '{ "defaultModel": "machine-choice", "lastChangelogVersion": "1.0.0" }'
 Set-Content "$OpenCode\AGENTS.md" "hand-written instructions"
-Set-Content "$OpenCode\commands\grilling.md" "<!-- generated:opencode-skill-command -->"
+Set-Content "$OpenCode\commands\research.md" "<!-- generated:opencode-skill-command -->"
 Set-Content "$OpenCode\commands\mine.md" "hand-written command"
 Set-Content "$OpenCode\agents\interrogate-reviewer-9.md" "row deleted from reviewers.md"
 
@@ -60,7 +60,7 @@ try {
   Expect "PROMPT_ENGINEERING.md lands in ~/.claude" (Test-SameFile "PROMPT_ENGINEERING.md" "$Claude\PROMPT_ENGINEERING.md")
   Expect "rules/ is mirrored" (Test-SameFile "rules\git.md" "$Claude\rules\git.md")
   Expect "a live rule the repo lacks is gone" (-not (Test-Path "$Claude\rules\hand-written.md"))
-  Expect "skills reach ~/.agents/skills" (Test-SameFile "skills\grilling\SKILL.md" "$TempHome\.agents\skills\grilling\SKILL.md")
+  Expect "skills reach ~/.agents/skills" (Test-SameFile "skills\research\SKILL.md" "$TempHome\.agents\skills\research\SKILL.md")
   Expect "a local-only skill stays" (Test-Path "$TempHome\.agents\skills\local-only\SKILL.md")
   Expect "a REMOVED.txt skill leaves ~/.agents/skills" (-not (Test-Path "$TempHome\.agents\skills\prove"))
   Expect "a REMOVED.txt skill leaves ~/.claude/skills" (-not (Test-Path "$Claude\skills\prove"))
@@ -68,7 +68,7 @@ try {
 
   # claude
   Expect "GLOBAL.md lands as ~/.claude/CLAUDE.md" (Test-SameFile "GLOBAL.md" "$Claude\CLAUDE.md")
-  Expect "skills reach ~/.claude/skills" (Test-SameFile "skills\grilling\SKILL.md" "$Claude\skills\grilling\SKILL.md")
+  Expect "skills reach ~/.claude/skills" (Test-SameFile "skills\research\SKILL.md" "$Claude\skills\research\SKILL.md")
   Expect "hooks reach ~/.claude/hooks" (Test-SameFile "hooks\statusline.ps1" "$Claude\hooks\statusline.ps1")
   $mod = Get-ChildItem "$Repo\mods" -Directory | Select-Object -First 1
   Expect "mods reach ~/.claude/mods" (Test-Path "$Claude\mods\$($mod.Name)")
@@ -92,7 +92,7 @@ try {
   # opencode
   Expect "GLOBAL.md lands as ~/.config/opencode/AGENTS.md" (Test-SameFile "GLOBAL.md" "$OpenCode\AGENTS.md")
   Expect "the hand-written AGENTS.md is kept as a backup" ((Get-Content "$OpenCode\AGENTS.local.md.bak" -Raw) -match 'hand-written')
-  Expect "a generated skill command wrapper is removed" (-not (Test-Path "$OpenCode\commands\grilling.md"))
+  Expect "a generated skill command wrapper is removed" (-not (Test-Path "$OpenCode\commands\research.md"))
   Expect "a hand-written command stays" (Test-Path "$OpenCode\commands\mine.md")
   Expect "reviewer agents are generated from reviewers.md" ((Get-Content "$OpenCode\agents\interrogate-reviewer-1.md" -Raw) -match 'model: opencode-go/')
   Expect "an agent for a deleted reviewer row is removed" (-not (Test-Path "$OpenCode\agents\interrogate-reviewer-9.md"))
