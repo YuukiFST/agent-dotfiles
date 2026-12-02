@@ -78,3 +78,6 @@ optimizing-startup
 browser-harness
 # Retired with the caveman-lean plugin: GLOBAL.md's concision rule measured the same output length.
 caveman
+# Retired by the user; improve-codebase-architecture ended its scan in /grilling.
+grilling
+improve-codebase-architecture

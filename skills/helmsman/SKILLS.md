@@ -22,6 +22,5 @@ The `principle-*` skills not named here fire on their own descriptions.
 
 ## Left out on purpose
 
-- `grilling`: it runs every branch past the human, the cost the ask test exists to avoid. A human who wants it says so, and its answers land as a packet's would.
 - `storm-research`: a `research` ticket settles the facts a decision waits on; a market or strategy briefing is the human's to run before charting.
 - `handoff`: the map and the next command already are the handoff.
