@@ -22,4 +22,6 @@ Write `<out-dir>/result.json`:
 
 Keep the agent's raw output in `<out-dir>`. Exit 0 once `result.json` has the usage, even if the agent itself failed; exit non-zero when the output has no usage, which stops the eval. Delete anything you create outside `<out-dir>`, also when you get SIGTERM. Several runs happen at once, so runs must not share anything. Give each its own `TMPDIR`; a task whose commands use fixed paths elsewhere (a `/tmp/…` log, `pkill -f` by name) runs alone, with `--tasks <id> --parallel 1`.
 
+On Windows, `eval.mjs` runs the adapter with Git Bash's `bash`. The default temp dir sits under the home folder, and Claude Code loads `.claude/skills` from every parent of its working dir, so run `eval.mjs` with `TEMP` and `TMP` set outside the home folder (`C:\sdtmp`). On a timeout and after each run, `eval.mjs` kills every process whose command line names the run's `<work-dir>` or `<out-dir>`.
+
 `eval.mjs calibrate <dir>` must pass before an eval, and `run` checks it again each time. Each check's output is in `<dir>/calibration/`. Given no skill, some models search the whole disk for one; if the agent's shell has no timeout, stop any call that runs over a minute so calibration ends.
