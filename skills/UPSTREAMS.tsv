@@ -83,4 +83,10 @@ yuu-mode	cursor/plugins	pstack/skills/poteto-mode	c742dd6
 ./rtk	rtk-ai/rtk	CHANGELOG.md	a1484ce	master
 ./mods/quiet-tools	kunchenguid/firstmate	.claude/mods/firstmate-calm	c6b6232
 ./mods/quiet-tools	0xSero/ascii-art	scripts/photo_dots.py	0968699
+./mods/blast-radius	anthropics/claude-code-playground	claude-code/mods/blast-radius	e9ab132
+./mods/filetree	data-goblin/claude-code-filetree	.	ed9ef59
+./mods/reflect-mod	BayramAnnakov/claude-reflect	mod	77c3340
+./mods/replay-theater	anthropics/claude-code-playground	claude-code/mods/replay-theater	e9ab132
+./mods/savvy-progress	JohnnyVizz/claude-kit	plugins/savvy-progress	af8902c
+./mods/skins	hellosverre/claude-skins	.	a4cdb19
 YuukiFST/ponytail-subagent	DietrichGebert/ponytail	skills/ponytail/SKILL.md	09c434a
