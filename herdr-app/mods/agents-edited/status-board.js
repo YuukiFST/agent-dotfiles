@@ -19,8 +19,9 @@ import { tokenCount } from "./plan-usage.js";
 const NUMBER_FONT = "Geist Mono";
 const SESSIONS_WIDTH = 470;
 const CONTEXT_WIDTH = 660;
-// The usage panel's least height: it grows past this when the plan sends more limits.
-const USAGE_HEIGHT = 170;
+// The usage panel's least height, the title and two plan gauges: it grows past this when the plan
+// sends more limits, or for OpenCode's four rows.
+const USAGE_HEIGHT = 84;
 const RIGHT_PANEL_KEY = "status.rightPanel";
 const CONTEXT_PANEL = "context";
 const HARDWARE_PANEL = "hardware";
@@ -174,7 +175,7 @@ export const savedRightPanel = () => {
 };
 
 function shownRightPanel(t, board, hardware, view, panelSwitch, cx) {
-  if (board.rightPanel === HARDWARE_PANEL) return hardwareMonitor(t, hardware, panelSwitch);
+  if (board.rightPanel === HARDWARE_PANEL) return hardwareMonitor(t, hardware, board.usagePanel.sample, panelSwitch);
   if (board.rightPanel === DISK_PANEL) return diskPanel(t, board.disk, panelSwitch, cx);
   if (board.rightPanel === COST_PANEL) return costPanel(t, board.cost, panelSwitch, cx);
   return contextTreemap(t, board.shownContextTree, { ...view, leading: panelSwitch }, board.treemapTiles);

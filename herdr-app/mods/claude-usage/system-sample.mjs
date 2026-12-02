@@ -24,14 +24,19 @@ const NETWORK_CLASS = "Win32_PerfRawData_Tcpip_NetworkInterface";
 const RATE_MAX_GAP_MS = 30000;
 // Windows sampling at once would divide by almost nothing.
 const RATE_MIN_GAP_MS = 1000;
+// A stuck WMI leaves wmic and Get-CimInstance waiting forever; past this the network is skipped,
+// so the CPU, memory and disk still arrive.
+const NETWORK_TIMEOUT_MS = 4000;
 
 function sumNetwork(text) {
   const sum = (pattern) => [...text.matchAll(pattern)].reduce((n, m) => n + Number(m[1]), 0);
   return { rx: sum(/BytesReceivedPersec=(\d+)/g), tx: sum(/BytesSentPersec=(\d+)/g) };
 }
 
+// totals: null when the network could not be read; the last counters stay for the next reading.
 function networkRates(totals, previous, at) {
   const before = previous?.raw?.net;
+  if (!totals) return { rx: 0, tx: 0, totals: before ?? { rx: 0, tx: 0 } };
   const gapMs = at - (previous?.at ?? 0);
   if (!before?.rx || gapMs > RATE_MAX_GAP_MS) return { rx: 0, tx: 0, totals };
   if (gapMs < RATE_MIN_GAP_MS) return { rx: previous.rx, tx: previous.tx, totals: before };
@@ -41,14 +46,14 @@ function networkRates(totals, previous, at) {
 
 const run = (command, args) =>
   new Promise((resolve) => {
-    execFile(command, args, { windowsHide: true }, (error, stdout) => resolve(error ? null : stdout));
+    execFile(command, args, { windowsHide: true, timeout: NETWORK_TIMEOUT_MS }, (error, stdout) => resolve(error ? null : stdout));
   });
 
 // wmic is an optional Windows feature, gone by default on recent builds.
 async function networkTotals() {
   const text = (await run("wmic", ["path", NETWORK_CLASS, "get", "BytesReceivedPersec,BytesSentPersec", "/value"]))
     ?? (await run("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", `Get-CimInstance ${NETWORK_CLASS} | Format-List BytesReceivedPersec,BytesSentPersec | Out-String`]))?.replace(/ : /g, "=");
-  return sumNetwork(text ?? "");
+  return text ? sumNetwork(text) : null;
 }
 
 const previous = await readFile(file, "utf8").then(JSON.parse).catch(() => null);

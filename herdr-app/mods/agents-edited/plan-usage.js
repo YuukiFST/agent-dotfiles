@@ -1,7 +1,8 @@
 // The Claude plan usage and token spend every view shows, from the files usage-sample.mjs and
 // tokens-sample.mjs leave. Whichever view is due runs the script, so several windows share one
 // reading and stay within the endpoint's rate limit.
-// The same file lives in claude-usage and agents-edited: a mod cannot import outside its folder.
+// The same file lives in claude-usage, agents-edited and thread-details: a mod cannot import
+// outside its folder.
 
 import { exec, readTextFile, appHome, home } from "herdr";
 
