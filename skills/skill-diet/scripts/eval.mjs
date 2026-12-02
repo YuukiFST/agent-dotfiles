@@ -39,6 +39,10 @@ const opt = (name, fallback) => (flags.includes(`--${name}`) ? flags[flags.index
 const slug = (model) => model.replace(/[^\w.-]+/g, "_");
 const perModel = (dir, kind) => join(dir, kind, ...(opt("model") ? [slug(opt("model"))] : []));
 const runsDir = (dir) => perModel(dir, "runs");
+const win = process.platform === "win32";
+// Front matter and read paths in either line-ending and separator style, so a CRLF checkout and Windows paths match.
+const FRONT = /^---\r?\n[\s\S]*?\r?\n---\r?\n/;
+const slashes = (s) => String(s).replaceAll("\\", "/");
 
 // On a crash or Ctrl-C, stop the adapters still running and remove their work dirs. SIGTERM lets an adapter delete what
 // it made outside its out-dir, such as a copied login; adapters are detached, so they outlive this process to do it.
@@ -46,12 +50,26 @@ const children = new Set(), works = new Set();
 process.on("exit", () => {
   for (const child of children) {
     try {
-      process.kill(-child.pid, "SIGTERM");
+      killTree(child, "SIGTERM");
     } catch {}
   }
   for (const work of works) rmSync(work, { recursive: true, force: true });
 });
 for (const s of ["SIGINT", "SIGTERM"]) process.on(s, () => process.exit(130));
+
+// Stops a run's adapter and everything it started. Windows has no process groups, and Git Bash breaks the parent chain
+// (taskkill /T on it leaves its children running), so there every process whose command line names the run's work dir
+// or out dir dies: the adapter, the agent, and any process the agent left in the background holding the dirs open.
+function killTree(child, sig) {
+  if (!win) return process.kill(-child.pid, sig);
+  const { out, work } = child.run;
+  const tail = out.split(/[\\/]/).slice(-3);
+  const names = [basename(work), tail.join("\\"), tail.join("/")].map((n) => n.replace(/'/g, "''").replace(/[[\]*?]/g, "`$&"));
+  const match = names.map((n) => `$_.CommandLine -like '*${n}*'`).join(" -or ");
+  // One line: powershell -c runs only the first line of a multi-line argument.
+  const script = `Get-CimInstance Win32_Process | Where-Object { $_.ProcessId -notin $PID, ${process.pid} -and (${match}) } | ForEach-Object { taskkill /T /F /PID $_.ProcessId 2>$null | Out-Null }`;
+  spawnSync("powershell", ["-NoProfile", "-c", script]);
+}
 
 if (command === "run" && target) await run(resolve(target));
 else if (command === "calibrate" && target) await calibrate(resolve(target));
@@ -108,15 +126,18 @@ function session(dir, { skill, prompt, out, work, tags }) {
   const log = openSync(join(out, "adapter.log"), "w");
   const env = { ...process.env, ...(opt("model") ? { EVAL_MODEL: opt("model") } : {}), OBSERVE_TAGS: tags };
   return new Promise((done) => {
-    const child = spawn(adapter, [skill ?? "", prompt, out, work], { cwd: work, env, stdio: ["ignore", log, log], detached: true });
+    // Windows can't execute an extensionless script, so bash (Git Bash, which setup and check also need) runs it.
+    const [file, args] = win ? ["bash", [adapter]] : [adapter, []];
+    const child = spawn(file, [...args, skill ?? "", prompt, out, work], { cwd: work, env, stdio: ["ignore", log, log], detached: true });
+    child.run = { out, work };
     children.add(child);
     let exit = null;
     const timer = setTimeout(() => {
       exit = "timeout";
-      process.kill(-child.pid, "SIGTERM");
+      killTree(child, "SIGTERM");
       setTimeout(() => {
         try {
-          process.kill(-child.pid, "SIGKILL");
+          killTree(child, "SIGKILL");
         } catch {}
       }, 10_000).unref();
     }, 600_000);
@@ -125,6 +146,8 @@ function session(dir, { skill, prompt, out, work, tags }) {
     });
     child.on("exit", (code) => {
       clearTimeout(timer);
+      // A process the agent left running on Windows keeps the work dir open, and removing it then fails with EPERM.
+      if (win) killTree(child);
       closeSync(log);
       children.delete(child);
       done(exit ?? code);
@@ -152,7 +175,7 @@ function readResult(out, exit) {
 async function calibrate(dir) {
   const real = anySkill(dir);
   const name = basename(real);
-  const front = readFileSync(join(real, "SKILL.md"), "utf8").match(/^---\n[\s\S]*?\n---\n/)?.[0];
+  const front = readFileSync(join(real, "SKILL.md"), "utf8").match(FRONT)?.[0];
   if (!front) throw new Error(`${join(real, "SKILL.md")} has no front matter`);
   // A fresh line under the real skill's name and description: only the copy given to the adapter holds it, and an
   // installed copy of the skill shows up in the run that gets none. A plain line: a model refused to quote "CANARY-…".
@@ -170,7 +193,7 @@ async function calibrate(dir) {
       prompt: `Use the ${name} skill. Reply with only the first line of its body (the first line after the front matter), nothing else.`,
       checks: (answer, texts) => [
         [answer.includes(canary), `the agent quotes ${canary}, a line only its copy of the skill holds`],
-        [texts.some((s) => s.includes(read)), `calls show it reading ${read}`],
+        [texts.some((s) => s.includes(slashes(read))), `calls show it reading ${read}`],
       ],
     },
     {
@@ -203,7 +226,7 @@ async function calibrate(dir) {
     } catch (e) {
       return [[false, e.message]];
     }
-    const texts = r.calls.flatMap((x) => [x.path, x.command]).filter(Boolean).map(String);
+    const texts = r.calls.flatMap((x) => [x.path, x.command]).filter(Boolean).map(slashes);
     // Hosts can swap in another model without failing (an unknown id, a fallback model), so the served one is checked.
     const want = opt("model");
     const model = want ? [[String(r.model ?? "").includes(want.split("/").pop()), `the run reports model ${want} (got ${r.model ?? "none"})`]] : [];
@@ -288,7 +311,7 @@ function score(dir) {
     const missing = (t.must ?? []).filter((p) => !new RegExp(unquote(p), "i").test(text));
     const banned = (t.must_not ?? []).filter((p) => new RegExp(unquote(p), "i").test(code));
     // Skill files the agent opened, from any sk/<version>/<skill>/, by path relative to the skill folder.
-    const texts = (res.calls ?? []).flatMap((c) => [c.path, c.command]).filter(Boolean).map(String);
+    const texts = (res.calls ?? []).flatMap((c) => [c.path, c.command]).filter(Boolean).map(slashes);
     const reads = res.calls && [...new Set(texts.flatMap((s) => [...s.matchAll(/\/sk\/[^/]+\/[^/\s'"]+\/([^\s'"`;|&)]+)/g)].map((m) => m[1])))];
     // Another version's copy, or an installed one somewhere under a skills or plugins folder (hosts nest them in
     // .system/, skills-cursor/, plugin caches…), not a fixture that merely shares the skill's name, such as config/deploy/.
@@ -385,7 +408,7 @@ function check(root) {
   const skills = files.filter((f) => basename(f) === "SKILL.md");
   if (!skills.length) throw new Error(`${root} holds no SKILL.md`);
   for (const f of skills) {
-    const front = readFileSync(f, "utf8").match(/^---\n[\s\S]*?\n---\n/)?.[0] ?? "";
+    const front = readFileSync(f, "utf8").match(FRONT)?.[0] ?? "";
     const field = (k) => front.match(new RegExp(`^\\s+${k}:\\s*"?([^"\\n]*)`, "m"))?.[1];
     const tested = field("tested-with") ? `, tested with ${field("tested-with")} on ${field("tested-on")}` : "";
     console.log(`${f.slice(root.length + 1)} ${statSync(f).size} bytes${tested}`);
