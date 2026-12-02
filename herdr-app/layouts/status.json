@@ -60,7 +60,7 @@
   "background": "canvas",
   "theme": {
     "light": "vercel-dark",
-    "dark": "tokyo-night"
+    "dark": "graphite"
   },
   "divider": {
     "width": 1,

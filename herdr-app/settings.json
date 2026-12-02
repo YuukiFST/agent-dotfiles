@@ -5,7 +5,7 @@
   },
   "minimum_contrast": 1,
   "appearance": "dark",
-  "theme": "tokyo-night",
+  "theme": "graphite",
   "font": "IoskeleyMonoTerm Nerd Font Mono",
   "font_size": 14,
   "telemetry": false
