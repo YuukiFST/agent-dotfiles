@@ -8,122 +8,45 @@
   "children": [
     {
       "id": "sidebar",
-      "type": "column",
-      "children": [
-        {
-          "id": "brand",
-          "type": "block",
-          "content": {
-            "mod": "workspace-chrome"
-          },
-          "size": {
-            "px": 46
-          },
-          "window_drag": true
-        },
-        {
-          "id": "sidebar-tabs",
-          "type": "block",
-          "content": {
-            "mod": "crew",
-            "props": {
-              "only": "tabs"
-            }
-          },
-          "size": {
-            "px": 30
-          }
-        },
-        {
-          "id": "sidebar-view",
-          "type": "stack",
-          "children": [
-            {
-              "id": "sessions",
-              "type": "column",
-              "children": [
-                {
-                  "id": "sidebar-lists",
-                  "type": "column",
-                  "children": [
-                    {
-                      "id": "spaces",
-                      "type": "block",
-                      "content": {
-                        "mod": "spaces-edited",
-                        "props": {
-                          "hideOrchestrator": true
-                        }
-                      },
-                      "size": {
-                        "weight": 1
-                      },
-                      "min": 90
-                    },
-                    {
-                      "id": "agents",
-                      "type": "block",
-                      "content": {
-                        "mod": "agents-edited",
-                        "props": {
-                          "followFocus": true,
-                          "hideOrchestrator": true
-                        }
-                      },
-                      "size": {
-                        "weight": 1
-                      },
-                      "min": 90
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "id": "orchestration",
-              "type": "block",
-              "content": {
-                "mod": "crew"
-              }
-            }
-          ],
-          "active": "sessions",
-          "size": {
-            "weight": 1
-          }
+      "type": "block",
+      "content": {
+        "mod": "crew",
+        "props": {
+          "only": "threads"
         }
-      ],
+      },
       "size": {
-        "px": 240
+        "px": 256
       },
       "min": 44,
       "max": 480,
-      "background": "chrome",
-      "resizable": false
+      "background": "chrome"
     },
     {
       "id": "work",
       "type": "column",
       "children": [
         {
-          "id": "tabs",
+          "id": "header",
           "type": "block",
           "content": {
-            "mod": "tabs-graph"
+            "mod": "crew",
+            "props": {
+              "only": "header"
+            }
           },
           "size": {
-            "px": 42
+            "px": 52
           },
           "window_drag": true
         },
         {
-          "id": "work-view",
-          "type": "stack",
+          "id": "body",
+          "type": "row",
           "children": [
             {
               "id": "main",
               "type": "block",
-              "padding": 8,
               "content": {
                 "tab": "active",
                 "pane": {
@@ -137,21 +60,34 @@
                   },
                   "background": "background",
                   "border": {
-                    "width": 1,
+                    "width": 0,
                     "color": "border"
                   },
                   "focus": {
-                    "width": 1,
-                    "color": "accent"
+                    "width": 0,
+                    "color": "border"
                   },
-                  "radius": 10,
-                  "gap": 8,
-                  "lone": true
+                  "radius": 0,
+                  "gap": 1,
+                  "lone": false
                 }
+              },
+              "size": {
+                "weight": 1
+              }
+            },
+            {
+              "id": "details",
+              "type": "block",
+              "content": {
+                "mod": "thread-details"
+              },
+              "size": {
+                "px": 304
               }
             }
           ],
-          "active": "main",
+          "resizable": false,
           "size": {
             "weight": 1
           }
@@ -161,39 +97,16 @@
           "type": "row",
           "children": [
             {
-              "id": "status",
+              "id": "footer-space",
               "type": "block",
-              "content": {
-                "mod": "workspace-status"
-              },
-              "size": {
-                "weight": 1
-              }
-            },
-            {
-              "id": "usage-bar",
-              "type": "block",
-              "size": {
-                "px": 120
-              },
-              "content": {
-                "mod": "claude-usage",
-                "props": {
-                  "only": "network"
-                }
-              }
-            },
-            {
-              "id": "crew-count",
-              "type": "block",
-              "size": {
-                "px": 84
-              },
               "content": {
                 "mod": "crew",
                 "props": {
                   "only": "count"
                 }
+              },
+              "size": {
+                "weight": 1
               }
             },
             {
@@ -217,13 +130,15 @@
     }
   ],
   "background": "canvas",
+  "theme": "midnight",
+  "ui_font": "Segoe UI",
   "terminal_padding": [
-    10,
-    8
+    20,
+    12
   ],
   "divider": {
     "width": 1,
-    "color": "border"
+    "color": "#141414"
   },
   "titlebar": "none",
   "traffic_lights": [

@@ -3,7 +3,7 @@
 
 import { appHome, exec, home, readTextFile, writeTextFile } from "herdr";
 
-export const DEFAULT_WORKSPACES = [{ name: "Sessions", layout: "sessions" }, { name: "Status", layout: "status" }];
+export const DEFAULT_WORKSPACES = [{ name: "Orchestrator", layout: "sessions" }, { name: "Status", layout: "status" }];
 
 const slash = (p) => p.replace(/\\/g, "/").replace(/\/+$/, "");
 const MAIN_HOME = () => `${slash(home())}/.config/herdr-app`;
