@@ -1,24 +1,18 @@
 ---
 name: principle-make-operations-idempotent
 description: "Apply when designing jobs, commands, lifecycle steps, or processing loops that run amid crashes, restarts, and retries. Converge to the same end state regardless of partial prior runs."
+metadata:
+  tested-with: "claude-code claude-haiku-5-5:medium; claude-code claude-sonnet-5-5:medium"
+  tested-on: "2026-12-02"
 ---
 
 # Make operations idempotent
 
-Design operations so they converge to the correct state regardless of how many times they run or where the previous run stopped. Every state-mutating operation should answer: "What happens if this runs twice? What happens if the previous run crashed halfway?"
+Every state-mutating operation converges to the same end state however many times it runs and wherever the previous run stopped.
 
-**Why:** Commands, lifecycle operations, and processing loops run where crashes, restarts, and retries are normal. If partial state changes the next run's outcome, every restart becomes a debugging session.
+- **Derive each step from the state that exists.** Read the current state, compare it to the goal, and apply only the difference, so a repeat finds nothing left to do: a retried write upserts on a natural key instead of inserting again.
+- **Leftovers are recognizable as stale.** A lock, temporary file, half-written record or claimed job carries evidence the next run can judge wherever the previous one stopped: a stale lock detected by its PID or lease, a temporary path renamed into place, artifacts compared by content instead of creation order.
 
-**The idea:** derive each step from the state that exists, not from what the previous run meant to do. Read the current state, compare it to the goal, and apply only the difference. A step written this way is safe to repeat, because a repeat finds nothing left to do. For example, a retried write upserts on a natural key instead of inserting again.
+**The test:** what happens if it runs twice in a row, if the previous run crashed at each possible point, and if two runs overlap on the same state? An answer that depends on what state was left behind needs a reconciliation step; one that depends on which run wins needs a lock, lease or compare-and-set.
 
-Anything a run leaves behind, such as a lock, a temporary file, a half-written record, or a claimed job, must be recognizable as stale by the next run. Judge staleness by evidence that stays true wherever the previous run could have stopped, not only in the common case. A marker that the next run cannot judge turns every crash into manual cleanup. For example, detect a stale lock by its PID or lease, write to a temporary path and rename it into place, or compare artifacts by content instead of by creation order.
-
-**The test:**
-1. What happens if this runs twice in a row?
-2. What happens if the previous run crashed at every possible point?
-3. What happens if two runs overlap on the same state?
-4. Does re-execution converge to the same end state?
-
-If any answer is "it depends on what state was left behind," the operation needs a reconciliation step; if it depends on which run wins, it needs a lock, lease or compare-and-set.
-
-Source: [pstack](https://github.com/cursor/plugins/tree/main/pstack/skills/principle-make-operations-idempotent), MIT, see `LICENSE`.
+Adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack/skills/principle-make-operations-idempotent), MIT, see `LICENSE`.
