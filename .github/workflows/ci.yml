@@ -171,10 +171,15 @@ jobs:
 
       # `claude plugin test` needs no login. Pinned to the version the suites were last run on,
       # and run through npx, never npm -g, so agent-cli check leaves the machine's claude alone.
+      # `plugin test` exits 1 on a mod with no *.test.ts(x), and some vendored mods ship none.
       - name: Run every mod's tests
         run: |
           status=0
           for mod in mods/*/; do
+            if ! find "$mod" -name '*.test.ts' -o -name '*.test.tsx' | grep -q .; then
+              echo "no tests: $mod"
+              continue
+            fi
             npx --yes @anthropic-ai/claude-code@2.1.317 plugin test "$mod" || status=1
           done
           exit "$status"
