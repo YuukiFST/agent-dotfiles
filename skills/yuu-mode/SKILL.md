@@ -67,7 +67,6 @@ A casual question or one-line answer gets answered directly, with no route line,
 | Secondary: add auth, user input handling, secrets, API endpoints or payment code | `security-audit` |
 | Simplify code just written | `code-simplifier` |
 | Design a module interface, a seam, a deep module | `codebase-design` |
-| Scan a codebase for deepening opportunities | `improve-codebase-architecture` |
 | Pin down domain terms, record an architecture decision | `domain-modeling` |
 | Settle a design or behavior question with a throwaway build | `prototype` |
 | A whole new project from a loose idea, or a feature too big for one session | `helmsman` |
@@ -86,7 +85,6 @@ A casual question or one-line answer gets answered directly, with no route line,
 | Agents keep repeating the same lookups and commands in a repo; give them one CLI | `agent-cli` |
 | Security review or audit of existing code | `security-audit` |
 | Survey a codebase and write plans for other agents | `improve` |
-| Stress-test a plan or idea | `grilling` |
 | Measure whether a change to a user-invoked skill or a playbook alters agent behavior | `playbooks/eval.md` |
 
 ### Write
@@ -117,7 +115,6 @@ A casual question or one-line answer gets answered directly, with no route line,
 | Stop now so the work resumes cleanly later ("stop here", "I need to restart") | `playbooks/pause-safely.md` |
 | Resume a prior session from its id, a handoff note or a pushed branch | `playbooks/session-pickup.md` |
 | Find or install a skill this kit lacks | `find-skills` |
-| Set up a repo's issue tracker and labels for the engineering skills | `setup-matt-pocock-skills` |
 
 ## Non-negotiables
 

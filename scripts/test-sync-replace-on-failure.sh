@@ -14,8 +14,8 @@ home="$WORK/home"
 stub_bin="$WORK/bin"
 skills="$home/.agents/skills"
 rules="$home/.claude/rules"
-mkdir -p "$skills/grilling" "$rules" "$stub_bin"
-printf 'previous sync\n' > "$skills/grilling/SKILL.md"
+mkdir -p "$skills/research" "$rules" "$stub_bin"
+printf 'previous sync\n' > "$skills/research/SKILL.md"
 printf 'previous sync\n' > "$rules/git.md"
 
 real_cp="$(command -v cp)"
@@ -23,7 +23,7 @@ cat > "$stub_bin/cp" <<EOF
 #!/bin/sh
 for arg in "\$@"; do
   case "\${FAIL_CP:-}:\$arg" in
-    grilling:*/skills/grilling|grilling:*/skills/grilling/|rules:*/rules|rules:*/rules/|rules:*/rules/.)
+    research:*/skills/research|research:*/skills/research/|rules:*/rules|rules:*/rules/|rules:*/rules/.)
       echo "cp: simulated failure on \$arg" >&2; exit 1 ;;
   esac
 done
@@ -49,11 +49,11 @@ expect() { # expect <description> <command...>
 
 expect "sync whose rules/ copy fails exits non-zero" fails sync FAIL_CP=rules
 expect "rules/ keeps its previous files" grep -q 'previous sync' "$rules/git.md"
-expect "sync whose skill copy fails exits non-zero" fails sync FAIL_CP=grilling
-expect "the skill keeps its previous files" grep -q 'previous sync' "$skills/grilling/SKILL.md"
+expect "sync whose skill copy fails exits non-zero" fails sync FAIL_CP=research
+expect "the skill keeps its previous files" grep -q 'previous sync' "$skills/research/SKILL.md"
 expect "sync without failures exits 0" sync
 expect "rules/ converges on the repo copy" cmp -s "$REPO/rules/git.md" "$rules/git.md"
-expect "the skill converges on the repo copy" cmp -s "$REPO/skills/grilling/SKILL.md" "$skills/grilling/SKILL.md"
+expect "the skill converges on the repo copy" cmp -s "$REPO/skills/research/SKILL.md" "$skills/research/SKILL.md"
 expect "no staging dir left among the skills" no_staging_in "$skills"
 expect "no staging dir left in ~/.claude" no_staging_in "$home/.claude"
 expect "no staging dir left in ~/.agents" no_staging_in "$home/.agents"
