@@ -2,10 +2,10 @@
 name: test-audit
 description: "Invoke whenever writing, changing, reviewing, sweeping, or pruning tests. Authoring gate plus audit of low-value, implementation-coupled or duplicative tests and their test-only seams. A whole-codebase survey goes to improve."
 metadata:
-  tested-with: "claude-code claude-sonnet-5-5:medium"
-  tested-on: "2026-11-18"
+  tested-with: "claude-code claude-haiku-5-5:medium"
+  tested-on: "2026-12-03"
 ---
-<!-- Source: openclaw/openclaw main (adapted: validation and landing bound to the target project's own commands; default audit target added); description routes tie cases to sibling skills; E2E rule is a pointer to CODING_STANDARDS.md; value criterion, the past/platform/type-system junk patterns and EXAMPLE.md from caldoai/skills prune-tests (MIT); the network-double junk pattern from interfere-inc/landmines strict-msw (MIT) -->
+<!-- Source: openclaw/openclaw main (adapted: validation and landing bound to the target project's own commands; default audit target added); description routes tie cases to sibling skills; E2E rule is a pointer to CODING_STANDARDS.md; value criterion, the past/platform/type-system junk patterns and EXAMPLE.md from caldoai/skills prune-tests (MIT); the network-double and styling-class junk patterns from interfere-inc/landmines rules (MIT) -->
 
 # Test Audit
 
@@ -71,7 +71,8 @@ matches one, and audits hunt for existing tests that do.
 
 - assertion-free coverage probes;
 - absence checks for removed code: a deleted feature asserted gone, a moved
-  module asserted absent from its old path;
+  module asserted absent from its old path (bringing it back would be a
+  decision, not a regression);
 - tests no code change can fail: the platform or framework (an element
   renders, an event fires) or what the type system already guarantees;
 - self-comparisons and identity copiers;
@@ -90,6 +91,8 @@ matches one, and audits hunt for existing tests that do.
   for different APIs;
 - network doubles that pass an unmatched request through to the real network
   instead of failing the test;
+- styling or visibility classes asserted in place of the state they encode
+  (disabled, visible, role and accessible name, a `data-state` attribute);
 - fixtures that supply the receipt, admission, or callback ordering the owner
   should produce, or persistence asserted against a store the path never writes;
 - capability tests that restate declared flags instead of exercising the
