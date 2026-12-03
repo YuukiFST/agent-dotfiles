@@ -33,6 +33,7 @@ Our north star is the data flywheel.
 That's the real win. This shows the importance of caching.
 Adoption grew dramatically and feedback was overwhelmingly positive.
 Pipeline: build→test.
+The hard part is the cache, and the part worth sharing is the fix.
 
 ```text
 The fence — skips this. We utilize it.

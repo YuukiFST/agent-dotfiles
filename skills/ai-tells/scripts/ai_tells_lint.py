@@ -69,6 +69,8 @@ RULES: list[Rule] = [
         r"the uncomfortable truth is",
         r"what most people get wrong",
         r"the part (?:everyone|most people) (?:misses|miss|skips|skip)",
+        r"the (?:hard|tricky|new|slow|real|interesting) part is",
+        r"the part (?:that matters|worth)",
         r"what if i told you",
         r"plot twist:",
         r"think about it:",
