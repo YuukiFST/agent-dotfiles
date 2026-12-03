@@ -29,6 +29,7 @@ Only include these when they add genuine value. Most ADRs won't need them.
 Scan the repo's ADR directory (`docs/adr/` by default) for the highest existing number and increment by one.
 
 A decision that changes gets a new ADR, and the old one gets the **Status** `superseded by ADR-NNNN`; the old file stays.
+The code stays the source of truth for *what* the app does, and an ADR adds *why*: when the code moves on from an ADR, the new ADR lists the old approach under **Considered Options** ("we did this, and dropped it, because...").
 
 ## When to offer an ADR
 

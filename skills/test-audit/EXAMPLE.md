@@ -28,7 +28,7 @@ Each hunk header names the junk pattern and the action taken.
 -});
 --- a/export.test.ts
 +++ b/export.test.ts
-@@ deleted: it guards code that no longer exists @@
+@@ deleted: it asserts removed code stays gone; restoring it would be a decision, not a regression @@
 -test("legacy exporter is gone", () => {
 -  expect(existsSync("src/export/legacy.ts")).toBe(false);
 -});

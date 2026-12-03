@@ -76,17 +76,22 @@ Write the literal claim.
 
 *Strong. Linted.*
 
-Watch for: run-ups (let's dive in, let's break this down, here's what you need to know, without further ado, quick note); staged candor (Honestly?, Look, Here's the thing, Real talk, Let me be clear, The uncomfortable truth is); faux insight that casts the writer as the lone expert (what most people get wrong, here's what nobody tells you, the part everyone misses); rhetorical setups (What if I told you, Think about it, Plot twist, a question the next sentence answers).
+Watch for: run-ups (let's dive in, let's break this down, here's what you need to know, without further ado, quick note); staged candor (Honestly?, Look, Here's the thing, Real talk, Let me be clear, The uncomfortable truth is); faux insight that casts the writer as the lone expert (what most people get wrong, here's what nobody tells you, the part everyone misses); rhetorical setups (What if I told you, Think about it, Plot twist, a question the next sentence answers); "the part" in place of a named thing (the hard part is, the new part is that, the part that matters is, the part worth X).
 
 The writer announces the point instead of making it.
 Remove the run-up and let the claim stand.
 "Honestly" or "look" inside an ordinary casual sentence is fine; the tell is the standalone opener before a routine claim.
+"The hard part is X" stages X, and "the part worth sharing" points at something the text never names: name the thing, or state X directly.
+A literal part, such as one part of a multipart upload, is fine.
 
 > Before: Is it worth the price? Honestly? It depends on how often you'll use it.
 > After: Whether it's worth the price depends on how often you'll use it.
 
 > Before: The part everyone misses: distribution is the real moat.
 > After: Distribution is the moat.
+
+> Before: Sharing one build folder nearly works. This post is about the part that doesn't. The slow part is the dependencies.
+> After: Sharing one build folder saves space, but one checkout can end up running another checkout's code. Most of the build time goes to the dependencies.
 
 ### colon-reveal
 

@@ -21,6 +21,7 @@ The deliverable is a verdict: apply no fix until the user picks one.
 
 Either way, add the full contents of each untracked file from `git ls-files --others --exclude-standard`.
 When `git diff --cached` and `git diff` disagree on a hunk, review the staged one too: the commit takes the index, not the working tree.
+A file the diff shows only as `Binary files ... differ` carries no content, and a text file `.gitattributes` marks `binary` or `-diff` shows the same way: package such a text file whole (`git show <ref>:<path>`) and name each real binary as unreviewed.
 
 Package the diff with the context files a reviewer needs to follow it (callers, types, the module it lives in).
 Done when you can name every changed file and say why each context file is included.
@@ -54,6 +55,7 @@ Read `reviewers.md` and take the rows Step 3 calls for, in order; label them Rev
 Fill `references/reviewer-prompt.md` once and send that same prompt to every reviewer.
 Paste text into it, not paths or commands: the intent, the user's verbatim requests, the PR body and commit messages when they exist, the diff output, and the full contents of each lens Step 3 calls for; on a diff that is not risky, drop the template's Code Quality Lens section.
 OpenCode reviewers have no shell, and the skill's own files sit outside the repo under review, so a reviewer cannot fetch any of it.
+Paste the diff whole, never a tool's truncated preview of it; when the package outgrows one prompt, split the changed files across extra passes of the same row rather than cutting any file's diff.
 Launch all reviewers in a single message so they run in parallel.
 
 | Harness | Call per row |

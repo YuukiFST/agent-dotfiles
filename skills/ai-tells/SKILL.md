@@ -2,6 +2,9 @@
 name: ai-tells
 description: "Find and remove AI tells in prose: rewrite a draft so it reads like its writer, or audit text for tells without rewriting. Use when text should sound less AI-written or more human, when asked whether writing reads as AI, or when polishing a PR body, commit message, doc, post, or file before it ships. Writing new marketing copy belongs to ai-copywriter."
 license: MIT
+metadata:
+  tested-with: "claude-code claude-haiku-5-5:medium"
+  tested-on: "2026-12-03"
 ---
 
 # AI tells
@@ -40,6 +43,11 @@ It settles every case where two patterns pull in different directions.
 | Plain speech patterns | apply fully | light hand; voice outranks them | apply fully |
 | Hedges and spoken adverbs | cut unless the source supports the doubt | keep when they carry real doubt or the writer's rhythm | cut |
 | Fragments | rewrite as sentences | keep when clear and characteristic | allowed where the format expects them |
+
+Informal text (chat messages, comments, rants, angry reviews) is often human already, and its lowercase, abbreviations like "lmk", fragments, and emphatic stops ("Worst. Service. Ever.") are its register, so leave them.
+There a lone tell is not enough, except `chatbot-residue`; two unrelated tells make the whole text a rewrite target.
+Keep the writer's anger at full strength: "disgusting" stays "disgusting".
+With no tell, return the text unchanged.
 
 A writing sample from the user outranks the catalogue.
 Read it first and match its sentence length, word choice, punctuation, openings, and transitions.
@@ -90,7 +98,7 @@ Two rules hold in every register and over any sample:
 
 - A weak alone tell with no other tells in the passage.
 - A watched phrase inside a quotation, a title, a proper name, or a passage that discusses the phrase instead of using it.
-- Salutations and sign-offs on a letter or comment.
+- Salutations, sign-offs, and a plain "let me know" in a letter, message, or comment.
 - Text written before 30 November 2022, when ChatGPT launched.
 - Traits that are not tells on their own: polished grammar, mixed casual and formal registers, formal words outside `ai-vocabulary`, a single "however", unsourced claims, clean formatting.
 

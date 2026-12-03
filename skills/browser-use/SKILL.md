@@ -23,8 +23,7 @@ Cloud browsers, `browser-use login` and the Python library's own agent need a Br
 
 ## Local rules
 
-These cover gaps in the text `browser-use skill` prints; drop each once that text carries it.
+These cover gaps in, or override, the text `browser-use skill` prints; drop a gap once that text carries it.
 
 - The first connection to the user's Chrome needs a one-time tick at `chrome://inspect/#remote-debugging` and an Allow click, both by the user, on every OS. When the call reports the connection pending or `permission-blocked`, ask the user for that step and keep one waiting command running instead of rerunning it.
-- **Raw CDP params are keywords:** `cdp("Input.insertText", text="hello")`; the second positional argument is a session ID.
-- At task end, close the tabs the task opened unless the user still needs them.
+- Skip the printed **Feedback** section: run `browser-use feedback` only when the user asks for it, never after every task.
