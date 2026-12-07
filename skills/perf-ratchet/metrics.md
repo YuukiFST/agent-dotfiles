@@ -43,7 +43,7 @@ These are the numbers the gate holds; finding why one is bad is `web-perf`'s aud
 |------|---------|------|--------|
 | Loading | `<route>.lcp_us`, `<route>.ttfb_us`, `<route>.cls` (unit `score`) | Core Web Vitals and time to first byte on a cold load | `web-perf` lab trace, median of 3 |
 | Interaction | `<flow>.inp_us` | The main interaction to its next paint | Interaction trace |
-| Bytes (`stable`) | `<route>.js_kb`, `<route>.css_kb`, `<route>.font_kb`, `<route>.image_kb`, `<route>.requests` | Compressed bytes of the built files the route loads, and its request count | Built output, per the Sizes recipe; network log for the count |
+| Bytes (`stable`) | `<route>.js_kb`, `<route>.css_kb`, `<route>.font_kb`, `<route>.image_kb`, `<route>.video_kb`, `<route>.requests` | Compressed bytes of the built files the route loads, and its request count | Built output, per the Sizes recipe; network log for the count |
 | Main thread | `<route>.long_tasks`, `<route>.blocking_us` | Tasks over 50,000 us during load, and the sum of their time past 50,000 us | Long tasks of the load trace |
 | Frames | `<screen>.frame_us_p95`, `<screen>.frames_dropped` | Frame time and frames over 1.5 refresh intervals during a scripted scroll or animation | In-page frame counter |
 | Memory | `<flow>.heap_mb`, `<flow>.heap_growth_mb`, `<route>.dom_nodes` | JS heap after the flow; heap kept after repeating it 20 times; DOM size | Heap snapshot, `eval` |
@@ -178,5 +178,6 @@ The count takes no timing, so mark it `stable`, and CI catches a new N+1.
 
 Sum the built artifacts after a production build: JS and CSS per route from the bundler's stats file, the installer or binary from the filesystem.
 Font bytes per route count the files the loaded page requests (`chrome-devtools-axi network --type font`), since `unicode-range` decides which ones download.
+Video bytes per route count the media requests of the same network log before any interaction, since `preload` decides how much of each file downloads.
 Same input gives the same bytes on every machine, so these gate in CI too.
 Check that first: a build that differs between Windows and Linux (line endings, path strings) makes the size machine-bound, so drop `stable` for it.
