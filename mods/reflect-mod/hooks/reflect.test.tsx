@@ -6,6 +6,8 @@ import { cleanRule, isTrivial, looksSecret, parseVerdict, similarity, withRule }
 
 const VOID = { value: undefined } as never
 const ok = (value: unknown) => ({ value }) as never
+// On Windows the engine resolves '/repo/x' to 'C:\repo\x'; the fake files are keyed by the POSIX path.
+const posix = (path: string) => path.replace(/^[A-Za-z]:/, '').replace(/\\/g, '/')
 
 type Opts = {
   verdicts?: Record<string, object | 'error' | 'throw'>
@@ -33,10 +35,10 @@ function world(on: On, opts: Opts = {}) {
   })
   on('session.messages', async () => ok([{ role: 'assistant', text: 'I used npm to install it.', toolUses: [] }]))
   on('session.root', async () => ok(opts.root?.() ?? '/repo'))
-  on('fs.exists', async ($, e) => ok(e.path in files))
-  on('fs.read', async ($, e) => ok(files[e.path] ?? ''))
+  on('fs.exists', async ($, e) => ok(posix(e.path) in files))
+  on('fs.read', async ($, e) => ok(files[posix(e.path)] ?? ''))
   on('fs.write', async ($, e) => {
-    files[e.path] = e.text
+    files[posix(e.path)] = e.text
     return VOID
   })
   on('prompt.read', async () => ok({ text: opts.box ?? '', cursor: 0 }))
