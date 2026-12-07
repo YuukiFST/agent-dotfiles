@@ -18,7 +18,7 @@ printf '#!/bin/sh\necho "Config: %s/rtk/config.toml"\n' "$home" > "$WORK/bin/rtk
 chmod +x "$WORK/bin/rtk"
 
 # A wrapper the old generator wrote, one for a skill deleted since, and a hand-written command.
-for skill in ui-polish brainstorming; do
+for skill in ui-playbook brainstorming; do
   printf -- '---\ndescription: "old"\n---\n\n<!-- generated:opencode-skill-command v1 -->\nActivate the skill `%s` now.\n' "$skill" > "$oc/commands/$skill.md"
 done
 printf -- '---\ndescription: "mine"\n---\nDeploy.\n' > "$oc/commands/deploy.md"
@@ -48,7 +48,7 @@ config_has() { # config_has <file> <js expression over c>
 }
 
 expect "sync exits 0" env HOME="$home" PATH="$WORK/bin:$PATH" bash "$SCRIPTS/sync-config.sh" opencode
-expect "generated wrapper for a live skill removed" test ! -e "$oc/commands/ui-polish.md"
+expect "generated wrapper for a live skill removed" test ! -e "$oc/commands/ui-playbook.md"
 expect "generated wrapper for a deleted skill removed" test ! -e "$oc/commands/brainstorming.md"
 expect "hand-written command kept" test -e "$oc/commands/deploy.md"
 

@@ -17,7 +17,7 @@ Done when the core screens are named on the map and every open `V-` question is 
 
 ## 2. Blueprint
 
-Draw the structure as one HTML page at `<plan>/design/blueprint-<n>.html`, reading `better-layout` through `ui-polish` for grouping, reading order and what collapses at narrow width.
+Draw the structure as one HTML page at `<plan>/design/blueprint-<n>.html`, reading `better-layout` through `ui-playbook` for grouping, reading order and what collapses at narrow width.
 
 - **Black line on white paper, one system font, greys only.** Colour and imagery wait for the prototype, so the human judges structure alone.
 - **Real labels and real example data**, because the reader is not a designer. Numbered callouts tie the drawing to the `V-` items.
@@ -30,7 +30,7 @@ Done when the human has approved the blueprint: write `blueprint approved` on th
 
 ## 3. Prototype
 
-Build the approved blueprint as a clickable model at `<plan>/design/prototype-<n>.html`, following [`prototype/UI.md`](../prototype/UI.md) for the throwaway shape and `ui-polish` for the craft: its **Variant** route for the picker and the variant floor, and the direction spec in its `build.md`.
+Build the approved blueprint as a clickable model at `<plan>/design/prototype-<n>.html`, following [`prototype/UI.md`](../prototype/UI.md) for the throwaway shape and `ui-playbook` for the craft: its `variant` flow for the picker and the variant floor.
 
 - **Every core screen, linked as the blueprint's arrows say,** with mock data and the states the blueprint named.
 - **Three variants on one visual axis** from `variant`'s table: emphasis, type, density or voice. Structure is settled, so this replaces `UI.md`'s rule that variants disagree about structure. The recommended variant opens first.

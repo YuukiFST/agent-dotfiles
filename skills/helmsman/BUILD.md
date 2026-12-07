@@ -33,10 +33,10 @@ A project with no `verify-*` skill gets one more line there: `/create-verificati
 
 ## Interface tickets
 
-A ticket that touches a screen is built with `ui-polish` on its **Design** route: the approved page decides, and every value maps to a token in `DESIGN.md`.
+A ticket that touches a screen is built with `ui-playbook` on its `build-design` flow: the approved page decides, and every value maps to a token in `DESIGN.md`.
 Read `FEEDBACK.md` first; each `Liked` and `Disliked` row is a constraint on the build.
-The screen ends on `ui-polish`'s review gate, then on a screenshot beside its approved page.
-Its **Report and stop** goes to the lead instead of the human, and a deviation the build cannot avoid is a product gap (step 7) reported with both screenshots.
+The screen ends on an `interface-review` pass read through `ui-playbook`, its findings fixed or sorted into `build-design`'s report, then on a screenshot beside its approved page.
+`build-design`'s **Report and stop** goes to the lead instead of the human, and a deviation the build cannot avoid is a product gap (step 7) reported with both screenshots.
 
 ## Stopping
 

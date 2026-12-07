@@ -1,7 +1,7 @@
 # Companion skills
 
 Every session reads this file when it loads the map; a row applies from the moment its condition holds. In Build, the lead names each ticket's rows in the implementer's brief, with each skill's absolute path.
-Skills the phases already name (`research`, `prototype`, `domain-modeling`, `ui-polish`, `pr-writing`, `interrogate`) need no row.
+Skills the phases already name (`research`, `prototype`, `domain-modeling`, `ui-playbook`, `pr-writing`, `interrogate`) need no row.
 A companion serves the step it joins and never replaces that step's output. A question it would ask is answered from the map and the spec; what they leave open goes through the [ask test](SKILL.md#the-ask-test), or BUILD.md step 7 during a build.
 A user-invoked skill below is read by path, as `../<name>/SKILL.md` from this file.
 

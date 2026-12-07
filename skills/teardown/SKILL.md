@@ -2,7 +2,7 @@
 name: teardown
 description: Technical illustrations of physical objects and how they work, with coherent views, fine linework and part fills. Use for exploded views, teardowns, cutaways or assembly sheets.
 ---
-<!-- Source: https://github.com/jakubkrehel/skills/tree/main/skills/teardown (MIT, notice in LICENSE); the better-* skills it defers to are read from ~/.claude/ui-refs/jakubkrehel-skills/skills/<name>/SKILL.md, cloned by ui-polish's update-refs.sh; description routes tie cases to sibling skills -->
+<!-- Source: https://github.com/jakubkrehel/skills/tree/main/skills/teardown (MIT, notice in LICENSE); the better-* skills it defers to are read from ~/.claude/ui-playbook/references/skills/jakubkrehel/<name>/SKILL.md, cloned by the ui-playbook skill; description routes tie cases to sibling skills -->
 
 # Teardown
 
