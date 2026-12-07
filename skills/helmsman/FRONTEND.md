@@ -38,4 +38,4 @@ An answer that changes what a user lives through (working offline, losing typed 
 - **Old client, new server:** what a tab opened before a deploy does on its next request.
 - **Risky feature:** a flag that turns it off without a deploy.
 
-The states each screen must draw belong to `ui-polish`, speed targets to `perf-ratchet`, and auth, tokens and untrusted input to `security-audit`.
+The states each screen must draw belong to `ui-playbook`, speed targets to `perf-ratchet`, and auth, tokens and untrusted input to `security-audit`.

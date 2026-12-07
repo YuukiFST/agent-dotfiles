@@ -15,8 +15,10 @@ agent-browser
 loop-me
 autoreview
 wayfinder
-# ui-polish covers the stack-agnostic work; Libraries.dev effects dropped (#104).
+# Libraries.dev effects dropped (#104).
 ui-craft
+# Replaced by ui-playbook, which reads the user's YuukiFST/ui-playbook repo.
+ui-polish
 # Merged into ai-tells with pstack's unslop (#110).
 humanizer
 no-ai-slop

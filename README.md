@@ -8,7 +8,7 @@ It runs in Claude Code and OpenCode, and in pi as `/skill:yuu-mode`.
 ```
 
 Each task's reply opens with the route it took (`route: playbooks/bug-fix.md`) and then works through that route's steps until the result is verified.
-UI work goes to `ui-polish`, reviews to `interrogate`, diagrams to `show-me`; the full table is in [`skills/yuu-mode/SKILL.md`](skills/yuu-mode/SKILL.md).
+UI work goes to `ui-playbook`, reviews to `interrogate`, diagrams to `show-me`; the full table is in [`skills/yuu-mode/SKILL.md`](skills/yuu-mode/SKILL.md).
 Say "new task" to switch subjects mid-session.
 
 ## Install
@@ -81,10 +81,7 @@ Make the machine match this repo for the harnesses in its row.
    `all` exists only in `sync-config.ps1`; `sync-config.sh` takes one harness per run.
    The scripts copy the working tree of their own checkout, uncommitted files included, so a checkout on another branch installs that branch: run the sync from a tree at `origin/main`, or tell the user to.
    Done when every command exits 0 and ends with `Config synced (...)`.
-3. **Fetch the design references** when `~/.claude/ui-refs/` is missing (first sync) or a refresh is asked for: `bash skills/ui-polish/update-refs.sh`.
-   Sync never runs it, and the clones sit outside every skills dir on purpose so none of their frontmatter reaches a session.
-   Done when `~/.claude/ui-refs/` lists the cloned repos and the script printed no `UNROUTED` or `MISSING` line; each such line is fixed here in `skills/ui-polish/` (a route in `SKILL.md`, a **Not routed** entry in `not-routed.md`, a repointed path or section citation, or a local term defined) and the script rerun.
-4. **Verify.** Done when every check passes, or each failure is traced to a missing prerequisite and reported.
+3. **Verify.** Done when every check passes, or each failure is traced to a missing prerequisite and reported.
    Run checks 1 and 2 plus the checks for the row's harnesses and report each by number with its result; `drift` or a hand diff answers check 1 alone, and a check not run leaves the sync reported as unverified.
    1. `bin/agent-cli drift` prints `summary: 0 drift`: rules, payload files, git hooks and every `skills/<name>/` match their live copies byte for byte, the global `core.hooksPath` points at `~/.claude/git-hooks`, and no `REMOVED.txt` skill is still live.
    2. `browser-use --version` and `agent-browser --version` print a version, and `chrome-devtools-axi open https://example.com && chrome-devtools-axi snapshot` returns a page snapshot.

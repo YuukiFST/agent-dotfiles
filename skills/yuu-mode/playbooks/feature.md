@@ -12,7 +12,7 @@
    A valid finding revises the proposal, and one that comes from a misread constraint means the constraint was unclear, so rewrite it; either way rerun, three runs at most, and findings still open after that go to the Reply's open decisions.
    A feature touching auth, user input, secrets or payments also runs `security-audit`.
 5. Build slice by slice, in small units each verified before the next (`principle-sequence-verifiable-units`).
-   UI parts follow `ui-polish`; new tests pass `test-audit`.
+   UI parts follow `ui-playbook`; new tests pass `test-audit`.
 6. Verify every acceptance criterion on the matching surface (`principle-prove-it-works`).
 7. A contested design or risky change gets `interrogate` before it ships; ship through `git-workflow` when the user invoked `/git-workflow`.
 

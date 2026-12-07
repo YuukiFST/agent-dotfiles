@@ -15,7 +15,7 @@
 # port what fits the local adaptation (local divergences win), then move the pin to
 # the latest commit the report named. A row with nothing worth porting gets its pin
 # moved too, so the next report stays quiet.
-# ui-polish has no rows: it reads its references from live clones (update-refs.sh).
+# ui-playbook has no rows: it reads a live clone of YuukiFST/ui-playbook, which syncs its own sources.
 ai-copywriter	mikiarlo3/ai-copywriter	.	08b53b1
 ai-tells	akitaonrails/my-skills	humanizer	8a7d0e5
 ai-tells	blader/humanizer	SKILL.md	3e5f816
