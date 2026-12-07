@@ -62,7 +62,8 @@ For framework image components, retrieve the current priority or preload API fro
 - AVIF or WebP with a fallback; SVG for icons and logos; PNG only for lossless needs.
 - Serve the rendered size through `srcset` and `sizes`; `ImageDelivery` reports the wasted bytes.
 - `width` and `height` on every image (also prevents CLS).
-- `loading="lazy"` and `decoding="async"` for below-the-fold images only.
+- `loading="lazy"` and `decoding="async"` for below-the-fold images only; a below-the-fold `<video>` gets `preload="none"` and a `poster`.
+- After re-encoding, screenshot each changed image before and after at every `srcset` width, and raise the quality of any that shows a difference.
 
 ```html
 <picture>
