@@ -304,6 +304,23 @@ jobs:
       - name: Validate every SKILL.md frontmatter
         run: bash scripts/check-skill-frontmatter.sh
 
+  skill-manifests:
+    name: Skill manifests
+    runs-on: ubuntu-latest
+    steps:
+      # Full history: a deleted skill is measured against origin/main.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+
+      # sync-config never mirrors skills/, so a skill deleted without a REMOVED.txt line stays
+      # on every synced machine, and a name left there deletes a skill that came back.
+      - name: Run check-skill-manifests end-to-end tests
+        run: bash scripts/test-check-skill-manifests.sh
+
+      - name: Check REMOVED.txt and UPSTREAMS.tsv against skills/
+        run: bash scripts/check-skill-manifests.sh
+
   skill-routes-and-links:
     name: Skill routes and links
     runs-on: ubuntu-latest
