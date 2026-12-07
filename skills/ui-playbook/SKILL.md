@@ -17,8 +17,9 @@ The rules live in the `YuukiFST/ui-playbook` repo; this skill only gets you a cu
 
    A failed pull: work from the copy on disk and give its date in the report.
    A failed first clone: show the error and stop, since the rules cannot be reconstructed from memory.
-2. Read `~/.claude/ui-playbook/AGENTS.md` in full and follow the route it gives for the task.
-   Its links resolve inside the clone, and the `better-*` and other skills it names are files there (`references/skills/INDEX.md` lists them), not installed skills.
+2. Read `~/.claude/ui-playbook/AGENTS.md` in full, then follow `~/.claude/ui-playbook/workflows/improve-app.md` from start to finish.
+   A task limited to one screen, one component, a review, a ready-made flow or a UI step of another skill follows the `AGENTS.md` route for it instead.
+   Links in both files resolve inside the clone, and the `better-*` and other skills it names are files there (`references/skills/INDEX.md` lists them), not installed skills.
 
 The clone is reading material: the work happens in the user's app.
 Use its "Record something new" section only when the user asks to record something.
