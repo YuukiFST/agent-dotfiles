@@ -79,5 +79,10 @@ rm "$HOME/.claude/CODING_STANDARDS.md"
 [ -z "$(gate '{"session_id":"s2"}')" ] && [ ! -e "$TMPDIR/claude-coding-standards/s2/main--standards" ]
 check "arquivo ausente nao injeta nem grava marcador" $?
 
+# Claude Code loads every rules/*.md into every session and subagent; these two reach a session
+# only through the gate, so a copy under rules/ would load them twice, everywhere.
+[ ! -e "$REPO/rules/CODING_STANDARDS.md" ] && [ ! -e "$REPO/rules/PROMPT_ENGINEERING.md" ]
+check "CODING_STANDARDS.md e PROMPT_ENGINEERING.md ficam fora de rules/" $?
+
 echo "ok: $pass | falhas: $fail"
 [ "$fail" -eq 0 ]

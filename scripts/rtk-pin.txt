@@ -1,5 +1,10 @@
 # The rtk release every setup and update script installs, read by install-rtk.sh and install-rtk.ps1.
-# Hash lines are copied verbatim from that release's checksums.txt; AGENTS.md says how to move the pin.
+# To move the pin: take the tag from `gh api repos/rtk-ai/rtk/releases/latest`, replace each hash
+# line with the line for the same asset name in that release's checksums.txt, check each hash
+# against the asset's `digest` in the same API answer, and let the two `rtk install` CI jobs
+# prove both installers. Both installers refuse an archive whose hash differs.
+# The ./rtk row of skills/UPSTREAMS.tsv tracks the CHANGELOG rtk/config.toml was reviewed
+# against: move it to the same release once the config holds for it.
 tag v1.3.0
 350863b6a2ad31f6a359b4ce63a644e3fe859be6fd070dd0ea971b2bd4c0b971  rtk-x86_64-pc-windows-msvc.zip
 cdef84131115926a1a9c42aa4ec24cdadfac430d757f90424d3c07876aa83163  rtk-x86_64-unknown-linux-musl.tar.gz
