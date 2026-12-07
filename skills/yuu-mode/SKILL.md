@@ -83,6 +83,7 @@ A casual question or one-line answer gets answered directly, with no route line,
 | Audit existing stateful code: map its state machines, find invalid states or transitions it reaches under retries or concurrency | `playbooks/state-machine-audit.md` |
 | Agents keep repeating the same mistakes in a repo; make each class impossible | `correct` |
 | Agents keep repeating the same lookups and commands in a repo; give them one CLI | `agent-cli` |
+| Audit a repo's agent-facing text: turn rules into checks, then ablate what is left to see which text earns its context | `context-audit` |
 | Security review or audit of existing code | `security-audit` |
 | Survey a codebase and write plans for other agents | `improve` |
 | Measure whether a change to a user-invoked skill or a playbook alters agent behavior | `playbooks/eval.md` |
