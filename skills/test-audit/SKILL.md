@@ -123,8 +123,8 @@ An audit with no target stops after the first few obvious candidates. Before
 discovery, take the target the user gave; with none, set and state this
 default: remove the least useful 20% of in-scope tests while keeping line
 coverage within 2 percentage points of the baseline. Record the baseline first:
-in-scope test count, test and test-support LOC, and coverage from the project's
-coverage command. With no coverage command, say so and hold the target on test
+in-scope test count, suite runtime, test and test-support LOC, and coverage from
+the project's coverage command. With no coverage command, say so and hold the target on test
 count, with the [retention bar](#retention-bar) as the only guard.
 
 The target sets how far discovery reaches, not a deletion quota: the
@@ -233,7 +233,7 @@ Report:
 - retained false positives and why they remain valuable;
 - focused and full proof actually run;
 - in audit mode, the audit target, what ended the audit, and baseline versus
-  final coverage;
+  final test count, suite runtime and coverage;
 - production versus test LOC;
 - PR and merge state;
 - named follow-ups.
