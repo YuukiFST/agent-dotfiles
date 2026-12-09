@@ -5,8 +5,11 @@ Reached from the pointer in `~/.claude/rules/prompting.md`; in Claude Code, `hoo
 
 ## Building an agentic task
 
-- **Split the monolith.** A complex agentic task runs better as isolated specialized prompts (generate → evaluate → repair) than one prompt doing everything — fewer tokens, lower latency, each step repeatable.
-- **Three levers, not one.** When prompting stops improving the result, adjust the *model* (bigger/reasoning), *thinking* (adaptive/extended), or *harness* (give a tool, split the loop) — not just the prompt text.
+- **Split by context, review once.** One agent keeps the task until its parts need different context; then divide by the context each part needs, with delegation available and optional, in place of fixed roles (generate → evaluate → repair).
+  Tests and builds still run per unit; a model review pass runs once, on the finished work, against its completion criteria: send the specific failure back, recheck, and cap the retries.
+  Anthropic reports that a reviewer on every tool call raised cost about 89% with no accuracy gain (a toy benchmark, 2026-12), so confirm with an eval in your own harness.
+- **Effort first, then the other levers.** Work that comes back shallow gets a higher *effort* before a new instruction.
+  When prompting stops improving the result, adjust the *model* (bigger/reasoning), *thinking* (adaptive/extended), or *harness* (give a tool, split the loop) — not just the prompt text.
 
 ## Debugging prompts
 
