@@ -6,7 +6,7 @@ Changing an existing prompt (the change ships with the eval its kind owes), desi
 ## Structure
 
 ```
-1. TASK — What to do. Be explicit: "Fix calculateTotal() returning NaN for negative inputs."
+1. TASK — What to do and why. Be explicit: "Fix calculateTotal() returning NaN for negative inputs, which breaks refund invoices."
 2. CONTEXT — Dynamic data to analyze (code, logs, specs).
 3. INSTRUCTIONS — Definition of done ("tests pass"), when to stop and ask, output format. No "think step by step": the model already reasons before replying.
 ```
@@ -14,7 +14,7 @@ Changing an existing prompt (the change ships with the eval its kind owes), desi
 Over 20k tokens of data the order flips: CONTEXT first, then TASK and INSTRUCTIONS (rule 1).
 
 Bad: "Fix this bug."
-Good: "Read `calculateTotal` in `src/billing.ts`. Trace negative quantity through callers. Output the minimal diff."
+Good: "`calculateTotal` in `src/billing.ts` returns NaN for a negative quantity, so refund invoices show NaN. Fix it where the negative value first goes wrong. Done when the billing tests pass; output the minimal diff."
 
 ## Writing rules (ordered by priority)
 
@@ -32,6 +32,11 @@ Good: "Read `calculateTotal` in `src/billing.ts`. Trace negative quantity throug
 10. **Positive framing.** "Use const objects, use named exports" beats "Don't use enums, don't use default exports." Ban lists force navigation around forbidden territory; positive instructions give a clear target.
     Exception, visual design: "avoid generic" has no target, so list the exact patterns to exclude ("No cream backgrounds, italic headings, monospace labels, pill buttons").
 11. **Concrete over vague.** "Wrap in try/except with specific types, log the traceback" beats "Handle errors properly."
+12. **Goal and reason over steps.** Give the goal, why it matters and the finish line; prescribe steps only where their order or completeness matters, and give each rule the case it applies to and its reason.
+13. **Show the real budget.** State the time or token limit the agent should plan around and whether to finish fast or use all of it; a hidden or undersized limit cuts the work off or ends it early.
+    Keep a hard limit as a backstop and every approval the task requires.
+14. **Plain case over emphasis.** Write rules in plain case: capitals (IMPORTANT, MUST, CRITICAL) act as a second, uncalibrated effort signal.
+    Effort belongs to whoever configures the run (the user, a skill's model row, the harness): when work comes back shallow, name effort as the lever to raise.
 
 ## Output contracts
 
