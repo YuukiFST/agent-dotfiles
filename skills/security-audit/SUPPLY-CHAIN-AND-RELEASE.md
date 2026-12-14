@@ -64,6 +64,53 @@ An updater authenticates payload bytes but not version, product, platform, chann
 **Plugin and extension trust expansion**
 An extension package gains host authority beyond its declared scope, a lower-trust publisher can replace another publisher's identity, or install/update hooks run before authenticity and capability checks. Intended installation of arbitrary same-user plugins is not a privilege boundary.
 
+## More attack classes (subagent_type: `general`)
+
+**Pipeline-to-cloud federation claim binding**
+Look at the cloud trust policy that accepts pipeline identity tokens, beside the workflows that request them. Conditions must match exact issuer, audience, repository, ref or protected environment, and calling workflow. No wildcard subject may admit pull-request, fork, unprotected-branch, or foreign reusable-workflow jobs.
+
+**Released name still trusted**
+Look at storage names, repository and organization paths, package scopes, tenant names, and redirect or webhook hosts that source, clients, and install scripts reference. Each must be owned now and pinned by digest or ownership token; references must be removed before the name is renamed or released.
+
+**Source maps and build metadata in public bundles**
+Look at production build configuration and the published asset list. Source maps, embedded source content, absolute paths, internal hostnames, and environment values must be stripped from public bundles or uploaded to a private store, and the static host must deny map files.
+
+**Firmware update verification scope and order**
+Firmware updater and recovery installer code: one authenticated manifest must bind every nested component, delta base, target model, and security version; verification must complete before any extraction, flash write, or activation; USB, serial, and recovery channels must run the same check and fail closed.
+
+**Runner command and environment files**
+Workflow steps that write to runner environment, output, or path files, or print runner commands: values from event fields, artifacts, or lower-trust jobs must be free of line breaks and delimiters, or written with a random delimiter. Privileged and reusable workflows must apply the same check to inherited values.
+
+**Plugin grant lifetime**
+Plugin disable, reload, update, and permission-change handlers: callbacks, handles, and host objects issued under the old grant must be invalidated, and each host API call must check the plugin's current grant at the sink, with no wildcard match beyond the declared permissions.
+
+**Workflow environment and output file injection**
+Look at every workflow step that writes to the environment, output, search-path, or state files of the job. A value from an event field, artifact, or lower-trust job must be validated as a single line under a fixed name, so it cannot define other variables or outputs for later steps.
+
+**Lockfile enforcement at install**
+Look at each dependency install command in CI, container, and release builds, and at every lockfile in the tree. The install must run in frozen mode against the one lock for that build target and fail when manifest and lock differ; no build step may regenerate or bypass the lock.
+
+**Attestation and provenance subject binding**
+Look at each gate that reads an attestation, provenance statement, or component inventory. It must verify the signature, match the subject digest to the exact artifact in hand, check predicate type, builder, source, and required materials, and reject a missing, expired, or replayed statement.
+
+**Secrets retained in layers and packaged debug output**
+Look at image build files and packaging steps for secrets passed as build arguments, files copied and deleted in a later layer, whole-stage copies, and shipped source maps or debug bundles. Secrets must arrive through build-time mounts, and the artifact must be assembled from an explicit include list.
+
+**Version and alias comparison rules**
+Look at code that compares versions, evaluates ranges, or joins advisory and package identifiers for an allow, deny, or update decision. It must apply the comparison rules and canonical name form of the package's own ecosystem, including prerelease, epoch, revision, and local-version forms, and keep distinct aliases distinct.
+
+**Look-alike package names and install hooks**
+Look at each added or renamed dependency, extension, and build plugin. Its name and publisher must match the intended project exactly, not a near-miss spelling, separator change, or unscoped copy of a scoped name, and installs on credentialed workers must not run lifecycle hooks of unreviewed packages.
+
+**Release contents that differ from reviewed source**
+Look at release archives beside the tagged tree, and at build, install, and test scripts. Each released file must match the tagged source or a reproducible build of it, and no build or install step may run content that it extracts or decodes from a test fixture, binary blob, or encoded string, or a script that it fetches without a pinned digest; a new hook, obfuscated code, or publishing change that the reviewed source does not explain is a finding.
+
+**Affected components outside the lockfile**
+Look beyond lockfiles at vendored trees, bundled or copied libraries, base-image packages, and plugins for components with published advisories. For each, the resolved version, with vendor backports counted, must be outside the affected range, or the affected function must be unreachable from untrusted input in the shipped artifact.
+
+**Plugin update, downgrade, and removal lifecycle**
+Look at plugin update, downgrade, disable, and uninstall paths. An update that declares new capabilities must require a new grant, an older or revoked version must be refused, and removal must delete the plugin's grants, registered hooks, and stored credentials.
+
 ## Universal moves (apply across the above)
 
 - Walk backward from a released digest or installed update to every source, generated input, credential, worker, cache, test result, and authorization decision.

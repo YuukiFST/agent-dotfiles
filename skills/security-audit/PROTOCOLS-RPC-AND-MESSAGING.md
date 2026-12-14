@@ -66,6 +66,50 @@ Acknowledgment occurs before durable commit and loses security-relevant work, or
 **Partial multi-consumer transitions**
 Several consumers jointly implement one authorization or business transition, but retries and partial failure leave only a subset committed. Identify invariants that must become durable atomically or compensate with current authorization.
 
+## More attack classes (subagent_type: `general`)
+
+**GraphQL resolver and field authorization**
+Every GraphQL resolver, including nested fields, node or global-identifier lookups, federation entity resolvers, data-loader batch functions, and mutation return objects. Each must authorize the caller for the concrete object and field; a check only at the root field, or a loader cache without principal in its key, is insufficient.
+
+**Webhook signature over exact received bytes**
+Webhook handlers and the body-parsing middleware before them. The signature must be verified over the raw received bytes, including the timestamp, with a key chosen by endpoint or account configuration, before parsing or dispatch. Verification over a parsed, decoded, or re-serialized body is not sufficient.
+
+**Stream resume and replay binding**
+Resume inputs of event streams and sockets: last-event identifiers, resume tokens, stored subscription state. On reconnect the server must authenticate again, check current authority, and bind the resume position to the same principal, tenant, and filter. Replayed events need the same per-event authorization as live events.
+
+**Schema and descriptor metadata exposure**
+GraphQL introspection, field suggestions in validation errors, interactive consoles, federation service-definition fields, and gRPC reflection registration. Each must be gated by environment and principal on every endpoint and listener. Report only when a protected schema fact or an under-authorized discovered operation follows.
+
+**Authentication-method negotiation and server proof**
+Authentication-method negotiation in protocol handshakes and login selectors: the server must choose from its own allow-list at the required assurance, never from the peer's offer alone, and must reject anonymous or weaker mechanisms. The client must verify the server's proof before sending credentials or trusting the session.
+
+**Link-layer and pairing state machines**
+Link-layer and pairing frame handlers: each must check the current state, peer, and integrity protection before a state change; plaintext frames must be refused once protection starts; replay counters must survive reset; the pairing method must meet a configured minimum, and a stored bond must stay bound to its peer.
+
+**Field-protocol function and object authorization**
+Function-code and object dispatch in field-protocol servers and gateways: before dispatch, a default-deny policy must authorize the authenticated source for each function, address range, target unit, and operating mode; gateways must preserve caller identity; negotiation down to an unauthenticated mode must be refused.
+
+**Connection state-machine sequence enforcement**
+Connection state in protocol daemons: list each message type and the states that accept it. Every command handler must check the authenticated state of its own connection; error, timeout, pipelined, upgrade, and resume paths must reset or revalidate that state and reject any sequence not listed.
+
+**Verified bytes versus consumed object**
+Signature or MAC verification on a message, together with the decode that feeds routing and handlers: the verified bytes must be the exact bytes parsed, by one decoder, with no re-serialization, second parse, or unsigned sibling field between verification and use.
+
+**Version negotiation and downgrade fallback**
+Handshake, capability, and version negotiation code and its downgrade-retry branches: offered and selected values must be authenticated by the handshake, both roles must enforce a configured minimum, and a failed negotiation must close the connection instead of retrying in a weaker mode.
+
+**Mail sender, relay, and bounce authority**
+Mail submission, relay, forwarding, and bounce handlers: compare the authenticated submitter with the envelope sender, header sender, and relay destination. Each hop must reject bare line endings and embedded commands, relay only within authenticated scope, and never treat sender-verification results or bounce content as authorization.
+
+**Resolver answer matching and cache admission**
+Resolver, stub, and name-cache code: an answer must match an outstanding query by unpredictable identifier, source, and question before it is cached; records outside the queried zone must be dropped; search-suffix expansion and alias chains must not turn an internal name into an externally controlled one.
+
+**Replicated state-machine determinism**
+Block, transaction, and vote validation in a replicated state machine: every check must complete before any state mutation or vote, with one canonical encoding, the same limits at admission and execution, version-gated fork rules, and no result that depends on map order, floating point, clock, or platform.
+
+**Cross-chain origin, finality, and single consumption**
+Cross-chain message handlers: sender identity must come from authenticated bridge context and bind source chain, peer contract, sender, and version; the proof must match a validated root and current signer set at documented finality; the message identifier must be marked consumed atomically before the effect.
+
 ## Universal moves (apply across the above)
 
 - Draw producer → broker/transport → gateway → consumer → storage for each message family. At each hop record authenticated peer, authoritative tenant/resource fields, validation, and side effect.

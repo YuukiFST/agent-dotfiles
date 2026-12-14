@@ -48,6 +48,9 @@ Prose follows the conversation's language; template headings, the _unverified_ t
 ```markdown
 # Handoff: <task in one line>
 
+Written <YYYY-MM-DD HH:MM>.
+Every claim was true then but may have moved on: check any state (branches, PRs, issues) before acting on it.
+
 ## Goal
 The user's request verbatim, then what done looks like and why it matters.
 
