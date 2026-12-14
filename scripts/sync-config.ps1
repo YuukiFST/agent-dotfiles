@@ -3,10 +3,10 @@
 # from this repo into the harness dirs on a Windows machine.
 # Shared by every setup-*.ps1 / update-*.ps1 so "git pull + update" always propagates config.
 #
-# Usage: sync-config.ps1 [claude|pi|opencode|herdr-app|all]
+# Usage: sync-config.ps1 [claude|pi|opencode|all]
 #   default is `claude` so the historical `pwsh -File scripts/sync-config.ps1` keeps working.
-#   `all` syncs every harness found on PATH; herdr-app runs only when named.
-param([ValidateSet("claude", "pi", "opencode", "herdr-app", "all")][string]$Target = "claude")
+#   `all` syncs every harness found on PATH.
+param([ValidateSet("claude", "pi", "opencode", "all")][string]$Target = "claude")
 $ErrorActionPreference = "Stop"
 
 $Repo = Split-Path $PSScriptRoot -Parent
@@ -212,7 +212,7 @@ function Sync-Claude {
   Sync-Skills "$Claude\skills"
 
   # hooks/ — per-file copy, never a mirror: other installers drop their own hooks here
-  # (herdr writes herdr-agent-state.ps1) and a mirror would delete them.
+  # and a mirror would delete them.
   New-Item -ItemType Directory -Force -Path "$Claude\hooks" | Out-Null
   Get-ChildItem "$Repo\hooks" -File | ForEach-Object {
     Copy-Item $_.FullName (Join-Path "$Claude\hooks" $_.Name) -Force
@@ -228,8 +228,8 @@ function Sync-Claude {
   Register-ClaudeMods "$Claude\mods"
 
   # settings.json is a SEED, not a mirror. Claude Code rewrites this file itself (model,
-  # effortLevel, theme via /config) and other tools merge into it (herdr adds a SessionStart
-  # hook), so overwriting a live one silently throws away state this repo does not track.
+  # effortLevel, theme via /config) and other tools merge into it,
+  # so overwriting a live one silently throws away state this repo does not track.
   $settings = Join-Path $Claude "settings.json"
   if (Test-Path $settings) {
     Write-Host "  settings.json exists - left alone (repo copy seeds fresh machines only)"
@@ -394,16 +394,6 @@ function Sync-OpenCodeReviewers($oc) {
   Write-Host "  wrote $n interrogate reviewer agent(s) to $dir"
 }
 
-# ~/.config/herdr-app - herdr-app. Copied over, never replaced: the app keeps its own state
-# (view.json, window.json, data/) beside these files. Live mods change on this machine first,
-# so `all` skips this target and only an explicit `herdr-app` overwrites them.
-function Sync-HerdrApp {
-  $dest = Join-Path $UserHome ".config\herdr-app"
-  New-Item -ItemType Directory -Force -Path $dest | Out-Null
-  Copy-Item "$Repo\herdr-app\*" $dest -Recurse -Force
-  Write-Host "  copied herdr-app config to $dest"
-}
-
 $targets = if ($Target -eq "all") {
   @("claude", "pi", "opencode") | Where-Object {
     switch ($_) {
@@ -416,14 +406,12 @@ $targets = if ($Target -eq "all") {
 
 if (-not $targets) { throw "no harness found on PATH (claude / pi / opencode)" }
 
-# herdr-app reads none of the shared rules or skills.
-if ($targets | Where-Object { $_ -ne "herdr-app" }) { Sync-Shared }
+Sync-Shared
 foreach ($t in $targets) {
   switch ($t) {
     "claude" { Sync-Claude }
     "pi" { Sync-Pi }
     "opencode" { Sync-OpenCode }
-    "herdr-app" { Sync-HerdrApp }
   }
 }
 
