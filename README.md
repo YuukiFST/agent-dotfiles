@@ -49,10 +49,9 @@ From the clone, run the setup script for your harness. It is idempotent, so reru
 | pi | `pwsh -File scripts/setup-pi.ps1` | `bash scripts/setup-pi.sh` |
 | OpenCode | `pwsh -File scripts/setup-opencode.ps1` | `bash scripts/setup-opencode.sh` |
 | Cursor | | `bash scripts/setup-cursor.sh` |
-| herdr-app | `pwsh -File scripts/sync-config.ps1 herdr-app` | |
 
 Each setup script installs or updates what its harness needs, such as rtk, the axi CLIs and browser-use, then syncs the config.
-For config only, run `pwsh -File scripts/sync-config.ps1 all` (every harness on PATH, herdr-app excluded) or `bash scripts/sync-config.sh <harness>` (one per run).
+For config only, run `pwsh -File scripts/sync-config.ps1 all` (every harness on PATH) or `bash scripts/sync-config.sh <harness>` (one per run).
 Skills land in `~/.claude/skills` for Claude Code and in `~/.agents/skills` for OpenCode, pi and Cursor.
 OpenCode also gets `~/.config/opencode/AGENTS.md` and the interrogate reviewer agents generated from `skills/interrogate/reviewers.md`.
 Its setup script also installs the [ponytail-subagent](https://github.com/YuukiFST/ponytail-subagent) plugin, which Claude Code gets from `setup-claude`, plus the [goal-mode](https://github.com/prevalentWare/opencode-goal-plugin) plugin that adds `/goal`, persistent objectives and a goal sidebar to OpenCode.
@@ -67,7 +66,7 @@ Make the machine match this repo for the harnesses in its row.
 
 | Machine | Harnesses in use | Sync command |
 |---------|------------------|--------------|
-| Windows, work PC | Claude Code, pi, OpenCode, herdr-app | `pwsh -File scripts/sync-config.ps1 all`, then `herdr-app` by name |
+| Windows, work PC | Claude Code, pi, OpenCode | `pwsh -File scripts/sync-config.ps1 all` |
 | Windows, home PC | pi, OpenCode | `pwsh -File scripts/sync-config.ps1 all` |
 | NixOS, home PC | pi, OpenCode | `bash scripts/sync-config.sh pi` **and** `bash scripts/sync-config.sh opencode` |
 
@@ -106,5 +105,4 @@ Make the machine match this repo for the harnesses in its row.
 | `scripts/` | Install, sync and `git-safe-commit.sh` |
 | `settings.json` | Claude Code seed, written only when absent |
 | `pi/` | pi config |
-| `herdr-app/` | herdr-app mods, layouts, keys, settings, performance gate and tests, copied to `~/.config/herdr-app`; employer-specific mods stay out of this public repo |
 | `AGENTS.md` | Instructions for an agent working on this repo, imported by the root `CLAUDE.md` |
