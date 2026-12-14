@@ -51,6 +51,8 @@ A casual question or one-line answer gets answered directly, with no route line,
 | Apple-style dimensional drawing, spec sheet or redline of a component | `dimensional-drawing` |
 | Animate a finished dimensional drawing sheet into a motion film | `dimensional-drawing-motion` |
 | Teach the user a new skill or concept | `teach` |
+| Learn the expert vocabulary for what the user is building and rewrite their description with it | `reframe` |
+| Rewrite a prompt so the task goes deeper, not bigger | `sharpen` |
 
 ### Build
 
