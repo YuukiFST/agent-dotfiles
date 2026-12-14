@@ -51,7 +51,7 @@ principle-model-the-domain	cursor/plugins	pstack/skills/principle-model-the-doma
 principle-prove-it-works	cursor/plugins	pstack/skills/principle-prove-it-works	2f87c85
 principle-sequence-verifiable-units	cursor/plugins	pstack/skills/principle-sequence-verifiable-units	2f87c85
 principle-type-system-discipline	cursor/plugins	pstack/skills/principle-type-system-discipline	2f87c85
-prototype	mattpocock/skills	skills/engineering/prototype	3216582
+prototype	mattpocock/skills	skills/engineering/prototype	328fd0e
 reframe	cursor/plugins	pstack/skills/reframe	0a7e681
 research	mattpocock/skills	skills/engineering/research	7739eae
 rust-best-practices	morganlinton/BeautifulRust	skills/rust-best-practices	3385ca7
