@@ -55,7 +55,11 @@ Then check the test against every [junk pattern](#junk-patterns); a match fails
 the gate unless the [retention bar](#retention-bar) names the contract it
 independently guards. A test that would break under behavior-preserving
 refactoring is asserting implementation, not behavior; rewrite it at the
-owning boundary before landing it.
+owning boundary before landing it. When a refactor breaks an existing test,
+check for a real behavior change first; if the contract still holds, fix the
+test rather than preserving the old implementation. A test that needs many
+internal mocks belongs at the next public interface, or signals a design to
+reconsider before adding scaffolding.
 
 Bug regression tests must fail on the pre-fix code for the intended reason and
 pass after the owner-boundary repair. A regression test that never demonstrably
