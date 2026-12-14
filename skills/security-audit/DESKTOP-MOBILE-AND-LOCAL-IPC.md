@@ -74,6 +74,50 @@ Cached data, background tasks, widgets, notifications, local databases, webview 
 **Pending-action and user-presence confusion**
 Notification, widget, shortcut, share sheet, biometric prompt, or deferred operation authorizes a different action than displayed, executes after expiry, or uses another profile's pending state. Bind confirmation to normalized action, resource, account, and current foreground state.
 
+## More attack classes (subagent_type: `general`)
+
+**Renderer isolation and preload exposure**
+Look at webview or renderer creation options and preload scripts for any window that can load remote content. Context isolation and sandbox must be on, runtime integration off. The preload must expose narrow, argument-checked functions, not raw IPC handles or runtime modules.
+
+**Notification, clipboard, and screen-capture surfaces**
+Screens, notifications, widgets, share previews, and copy actions that show protected content: push payloads, lock-screen visibility, task-switcher snapshots, screen capture, and clipboard writes. Require minimal payloads, private visibility, capture protection on sensitive views, clipboard sensitivity marking with expiry, and clearing at logout and account switch.
+
+**Link association binding**
+Look at domain association files and the link filters of the release manifest. Each association must name the exact package and current signing certificate; filters must use verified HTTPS hosts with narrow paths; debug and internal handlers must not be exported in release builds.
+
+**Desktop protocol-handler registration and argument passing**
+Scheme registration command templates, launcher entries, and startup argument parsing: the URL must arrive as one quoted argument after an end-of-options marker, never through a shell or as a switch. Second-instance forwarding must authenticate its sender, and the primary instance must authorize the final route. Registration must be write-protected.
+
+**Universal and app-link ownership scope**
+Domain-association files, associated-domain entitlements, and verified-link intent filters: each must name exact hosts, the narrowest paths, and only current app identities and signing fingerprints. Wildcard hosts or paths, several apps claiming one callback path, and unverified fallback filters must not receive callback tokens or pending state.
+
+**Local-network discovery as authority**
+Service advertisement, browse, and resolve code, and listener bind addresses: advertised records must carry no identifiers or secrets, and the resolved endpoint must require mutual authentication and per-method authorization independent of discovery data. Listeners meant for the local machine must bind to loopback and check the Host header.
+
+**Presence result bound to a key operation**
+Biometric and user-presence callbacks: success must release a key operation or signed challenge bound to the exact action, not a boolean that code trusts. Keys must be invalidated when enrollment changes, device-credential fallback must be a policy choice, and account, resource, and action must be re-checked before commit.
+
+**Mutable delegated intents and intent forwarding**
+Creation of pending-intent and other delegated-action tokens, and exported components that relaunch an intent taken from the caller: tokens must be immutable and name an explicit target component; a component must not forward caller-supplied intents under its own identity. Declare the export attribute explicitly on every component.
+
+**Incoming path, URI, and grant resolution**
+Handlers of incoming file paths, content URIs, and persisted grants: the handler must open the item once to a descriptor under the sender's grant, refuse targets inside the app's private storage and link or shortcut files, validate content from that descriptor, and drop the grant after use.
+
+**Credential item attributes and weaker fallback copies**
+Credential-store item attributes and storage fallbacks: each item must set the narrowest access group, a lock-state class, device-only and non-syncable where the credential is device-bound, and an account-scoped key. A failed secure-store write must not fall back to a plaintext file or preferences copy.
+
+**Backup inclusion rules and restore rebinding**
+Backup and device-transfer rules in manifests and extraction-rule files, and restore or first-launch handlers: tokens, keys, and trusted-device state must be excluded or device-bound, and restored state must require reauthentication and rebinding to the current account, device, and installation before any consumer uses it.
+
+**Pinning policy on every network stack**
+Network trust configuration, trust-evaluation callbacks, and every HTTP stack in the app (webview, background session, bundled SDKs): where pinning is required, one release policy must cover each stack and redirect host, exclude user-installed and debug trust anchors, carry a backup pin, and fail closed on error.
+
+**Clipboard, capture, and notification surfaces**
+Clipboard writes, window capture flags, background-snapshot handlers, and notification builders: copied secrets must be marked sensitive, local-only, and expiring; sensitive screens must block capture and redact the app-switcher snapshot; notifications must hide private content on the lock screen and on paired devices.
+
+**Signing display bound to exact bytes**
+Transaction decoding, simulation, and confirmation screens in signing software: the display must be derived from the exact bytes to be signed and show chain, target, spender, amount, and every nested or batched call; undecodable data must be flagged or refused; a simulation must be bound to current state.
+
 ## Universal moves (apply across the above)
 
 - Enumerate every process, app component, local endpoint, URI scheme, file association, webview origin, and helper. Record OS identity, runtime privilege, caller, and callable operation.

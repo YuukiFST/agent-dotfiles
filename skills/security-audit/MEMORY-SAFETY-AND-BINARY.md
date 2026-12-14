@@ -86,6 +86,44 @@ Externally reachable objects have unbalanced retain/release, teardown without ob
 **Under-authorized powerful interfaces**
 A device node, admin socket, helper, or management API validates shape but not the caller's authority over the resource. Establish actual interface ownership and reachability; permissions or sandbox policy outside the repository make this `needs_validation`.
 
+## More attack classes (subagent_type: `general`)
+
+**Boot-stage verification, version floor, and measurement**
+Every boot-stage transfer of control, including recovery, fallback slot, and optional-component paths: the stage must be verified with a non-revoked key, compared with a version floor held in hardware-protected monotonic state, and measured over the exact bytes executed; boot must halt on any error.
+
+**Bus requester windows and device-written descriptors**
+Driver and firmware code that programs bus translation tables or register windows, or reads addresses and lengths from device-written descriptors: each requester must have default-deny, bounded windows in force before enable and after every reset; device-supplied values must be range-checked without truncation.
+
+**Hardware-backed key command policy**
+Command handlers of secure elements, trusted applications, and key stores: root keys must be non-exportable; each handle must be checked for caller identity, object type, and lifecycle state; imported wrapped keys must be authenticated and bound to one use; a key must not serve two derivation purposes.
+
+**Externally controlled format string**
+Every call to a variadic formatting, system-log, or logging function, and each wrapper that forwards an argument as the format: the format must be a constant or a vetted catalog entry. Text from input, a peer, or a translation file must go only in data arguments.
+
+**Double free and invalid deallocation**
+Every release call on error labels, cancellation, retry, and close paths: each allocation must have one release owner, the handle must be cleared or marked moved after transfer, and the release must use the matching allocator of the same runtime, on the original base pointer.
+
+**Privileged command shape and version validation**
+Each syscall, ioctl, netlink, or driver command handler: unknown flags, non-zero reserved or trailing bytes, and a declared size below the known minimum must be rejected before dispatch. Native and compatibility entry points must convert to one canonical request that a single validator checks.
+
+**Namespace and object ownership at the final operation**
+The privilege check in each device, ioctl, admin-socket, and setuid-helper operation: it must evaluate privilege against the namespace that owns the target object, not the caller's own namespace, and then check ownership of the specific object. A capability alone, or a successful open, is not authorization.
+
+**Lengths forwarded to a device**
+Lengths, counts, and addresses that a handler forwards to hardware, firmware, or a shared device buffer: each must be checked against the size of the mapped or allocated region, using the kernel-owned copy of the request, not a value that the caller or device can change afterwards.
+
+**Endpoint creation mode and secondary commands**
+The mode, owner, and group given where code creates a device node, debug file, or management socket: they must admit only the intended callers. Debug and compatibility commands on the same endpoint must apply the same authorization check as the main command.
+
+**Variadic calls and binding version drift**
+Calls to variadic foreign functions, and bindings written by hand or generated from headers: each variadic argument must be cast to the exact promoted type the callee reads. Layout assertions or a version check must tie the declarations to the library version that is linked.
+
+**WebAssembly host boundary**
+The import linker, preopened directories, and each host function of a WebAssembly embedder: imports must come from an explicit allowlist; guest offsets and lengths must be range-checked with overflow-safe arithmetic against current memory size; handles and table entries must be validated against the calling instance.
+
+**Guest-reachable privileged surface**
+Syscall filter definitions, virtual device and shared-filesystem lists, and broker method tables: filters must default to deny, check architecture and alternate ABI numbers, and compare full-width arguments; devices must be the minimum needed; brokers must reject unknown methods and authorize each batch item as decoded.
+
 ## Universal moves (apply across the above)
 
 - Audit fixes and duplicated paths for the same source-to-sink shape. A check in one caller, architecture, protocol role, feature flag, or compatibility path does not protect its siblings.

@@ -39,7 +39,7 @@ Este arquivo fica fora de `skills/` de propósito: o sync não o copia para os d
 | [vxcontrol/pentagi](https://github.com/vxcontrol/pentagi) | MIT + EULA | `843dfeb4bfc809c09d1bc5022e567c602d8fc9dd` | 2026-10-22 | Black-box autônomo; nada que o ledger e o vocabulário de capacidades já não cubram |
 | [GH05TCREW/pentestagent](https://github.com/GH05TCREW/pentestagent) | MIT | `87d763a9c830597e9b8c1d56293300f6961beec2` | 2026-10-22 | Black-box em estágio inicial; nada aproveitável |
 | [bugbasesecurity/pentest-copilot](https://github.com/bugbasesecurity/pentest-copilot) | MIT | `cd512edd037a32ddb1df3caf2672915bd555daec` | 2026-10-22 | Assistente interativo de operador; nada aproveitável |
-| [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | MIT | `c1c8a8c` | 2026-11-05 | Upstream da skill; idêntico ao pin de `skills/UPSTREAMS.tsv`, nada a portar |
+| [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | MIT | `3073158` | 2026-12-14 | Upstream da skill; portado em parte, reconstrução `0af7d42` recusada (D18 em `docs/security-audit-upstream-divergence.md`) |
 | [NVIDIA/SkillSpector](https://github.com/NVIDIA/SkillSpector) | Apache-2.0 (YARA com proveniência DRL-1.1) | `eee11ca5d2e6a8c1112ab6e8acd711d6b5539080` | 2026-11-05 | Catálogo de superfícies de skill e harness como alvo |
 | [anthropics/claude-code-security-review](https://github.com/anthropics/claude-code-security-review) | MIT | `0c6a49f1fa56a1d472575da86a94dbc1edb78eda` | 2026-11-05 | Fraco como método; útil como contraexemplo de gate de IA |
 | [semgrep/semgrep](https://github.com/semgrep/semgrep) | LGPL-2.1 | `692bfae4ca1bf070f7e8b603037a19886fa36b4f` | 2026-11-05 | Só com regras locais próprias; rende o modelo de taint |
