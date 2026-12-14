@@ -7,9 +7,13 @@ Its description or trigger, which matters against the skills it competes with, a
 
 1. Frame the variant under test, the baseline it replaces (usually `main`), the model alias every run uses, and the behavior that counts as success.
    Write 3-6 rubric criteria a transcript can settle (a file read, a skill invoked, a line in the reply); the rubric lives only in your session.
+   Freeze the variant, the prompt, the rubric and the promote rule (step 7) before the first run.
+   Add a negative-control prompt, a task the skill should leave alone, when the variant could over-trigger or bloat unrelated work.
+   A variant that changes several rules also runs leave-one-out arms, so a clause that moves nothing does not ride along with the one that does.
    Done when each criterion reads as pass or fail with no judgment call, or is marked as the one a judge settles (step 6).
 2. Write one organic prompt: what a user would type, free of eval, judge, rubric, compare, candidate and variant, with no request to list the skills or files used.
    A prompt that caps the reply's length can trip a skill's casual-question shortcut; size it to the behavior under test.
+   Pilot one baseline run first: a baseline that already passes the targeted criterion leaves nothing to measure, so rewrite the prompt before running the arms.
 3. Run each arm at least twice, one run at a time: a run walks up out of its own dirs and reads whatever sits there, so no other run's files may exist while it runs.
    1. Build its plugin dir, a `kit/` in a fresh `mktemp -d`: `kit/.claude-plugin/plugin.json` holding `{"name":"kit"}`, and `kit/skills/` holding the arm's whole `skills/` (`git archive <ref> skills | tar -x -C kit`, or `cp -r skills kit/` for an uncommitted variant), so relative routes resolve inside the arm.
       An installed `~/.claude/skills/<name>` shadows a project `.claude/skills/<name>` of the same name; the plugin's `kit:` namespace is what lets the arm's copy load.
@@ -30,6 +34,7 @@ Its description or trigger, which matters against the skills it competes with, a
    A path built from an empty lookup resolves to the wrong tree (`dirname ""` is `.`).
 6. A criterion no transcript check settles goes to one judge subagent on a model alias the runs did not use, given the rubric and every output shuffled under opaque labels (`R1` to `Rn`) in a single pass; the label map stays with you.
    Read every output yourself; a judge you disagree with means a biased judge or an ambiguous criterion, so name which.
+   Check whether the judge's winners are simply the longer outputs; a win explained by length alone is no win.
 7. Decide under `principle-explain-the-number`: promote when the variant passes every success criterion on all of its runs and the baseline failed the targeted criterion on all of its runs.
    Any mixed result means more runs or an inconclusive verdict.
 

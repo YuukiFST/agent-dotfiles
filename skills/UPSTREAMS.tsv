@@ -75,8 +75,8 @@ web-perf	addyosmani/web-quality-skills	skills/performance	afa8da9
 web-perf	addyosmani/web-quality-skills	skills/core-web-vitals	afa8da9
 writing-for-agents	mattpocock/skills	skills/productivity/writing-for-agents	3216582
 youtube-transcript	0xSero/youtube-translate-skill	.	51fa937
-yuu-mode	cursor/plugins	pstack/skills/poteto-mode	dd24b67
-./skills	cursor/plugins	pstack	eb55343
+yuu-mode	cursor/plugins	pstack/skills/poteto-mode	aa9d1df
+./skills	cursor/plugins	pstack	aa9d1df
 ./skills	morganlinton/BeautifulRust	skills	82ade5e
 ./skills	benjitaylor/skills	.	299140f
 ./rtk	rtk-ai/rtk	CHANGELOG.md	0c9ced9	master
