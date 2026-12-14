@@ -12,14 +12,16 @@ Sections run in the order an edit walks them.
 
 Skill `test-audit` gates every new or changed test; these add what it lacks.
 
-- **E2E only:** every test you write drives the outermost interface the caller touches (browser flow, HTTP request, CLI run, a library's public API); unit and integration tests are written only when the user asks for one.
-  A lower-layer test from your own reading of the task restates the implementation and costs tokens without lifting the resolve rate.
+- **E2E first:** test black-box through the outermost interface the caller touches (browser flow, HTTP request, CLI run, a library's public API), as far as practical; the rest gets a black-box integration test through its sub-package's public API.
+  Never write unit tests: they restate the implementation.
+  A project's test-layout lint stays green.
 - **Human authority:** a committed test traces to a source the user owns: a bug they reported or confirmed, acceptance criteria quoted from them, or the pre-change behavior (characterization, differential oracle).
   One sourced only from your reading of the task shares your code's blind spots, so it stays scratch, out of the commit unless the user approves it.
   The commit adding a test quotes its source, which decides code versus test when it goes red; the report lists each new test's source and each red test's verdict (bug back, spec changed, test wrong).
 - **Every bug fix ships its regression test:** a behavior bug the user reports or confirms gets one E2E test that reproduces it as the end user hits it, fails on the pre-fix code for the bug's reason, passes after the fix and stays in the suite.
   It and its golden live in their own files named with `regression` plus the issue ref or the symptom, so grep and the CI guard find the frozen set and a later failure says which bug came back.
-  A bug with no deterministic E2E repro (race, performance) gets none: say so in the report instead of shipping a flaky test.
+  With no deterministic E2E repro, use an integration test; with none at either layer (race, performance), ship none.
+  The report says which and why.
 - **Regression tests are frozen:** one red on your branch and green on the base means your change brought its bug back, so fix the code.
   Skipping, deleting, loosening one or regenerating its golden needs the user's approval; a behavior change the user asked for that contradicts one counts as approval, and the report names the test.
   A flaky or base-red one gets the Boy Scout fix, keeping every assertion it makes.

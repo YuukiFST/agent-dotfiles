@@ -124,7 +124,7 @@ callers, then remove old path.)
   happy path, the specific bug/regression this plan fixes, named edge cases).
   Tests drive the outermost interface (browser flow, HTTP request, CLI run,
   a library's public API);
-  unit and integration tests appear only when the user asks for them.
+  a black-box integration test covers only what that interface cannot reach, and unit tests never appear.
 - Which existing E2E test to use as the structural pattern:
   "model after `e2e/users.spec.ts`".
 - Verification: `<E2E command>` → all pass, including N new E2E tests.

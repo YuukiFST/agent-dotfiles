@@ -19,7 +19,7 @@ before starting one, read [CAMPAIGN.md](CAMPAIGN.md).
 
 ## Authoring gate
 
-New tests follow "E2E only" in `CODING_STANDARDS.md` "Tests"; for one you write,
+New tests follow "E2E first" in `CODING_STANDARDS.md` "Tests"; for one you write,
 the "owner boundary" and "strongest boundary" below mean that outermost interface.
 
 Before adding any test, answer five questions; a missing answer means do not
