@@ -22,10 +22,10 @@ ai-tells	blader/humanizer	SKILL.md	8ae163e
 ai-tells	petergyang/no-ai-slop	.	000650b
 ai-tells	cursor/plugins	pstack/skills/unslop	2f87c85
 anatomy	wheresryan22/anatomy	.	1482e84
-browser-use	browser-use/browser-use	browser_use/skills/browser-use/SKILL.md	0da9ff0
-browser-use	browser-use/browser-harness	.	83bd754
+browser-use	browser-use/browser-use	browser_use/skills/browser-use/SKILL.md	7d7ab72
+browser-use	browser-use/browser-harness	.	7e378be
 chrome-devtools-axi	kunchenguid/chrome-devtools-axi	skills/chrome-devtools-axi	75dd6ca
-chrome-devtools-axi	kunchenguid/chrome-devtools-axi	.	1dbdac1
+chrome-devtools-axi	kunchenguid/chrome-devtools-axi	.	e330876
 code-simplifier	anthropics/claude-plugins-official	plugins/code-simplifier/agents/code-simplifier.md	ceb9b72
 codebase-design	mattpocock/skills	skills/engineering/codebase-design	7739eae
 correct	cursor/plugins	pstack/skills/correct	e5136d8
@@ -38,7 +38,7 @@ handoff	mattpocock/skills	skills/productivity/handoff	4536c43
 improve	shadcn/improve	skills/improve	bd0aff9
 interrogate	cursor/plugins	pstack/skills/interrogate	ab1f702
 interrogate	cursor/plugins	pstack/skills/blast-radius	bf0c7cd
-interrogate	openclaw/agent-skills	skills/autoreview	f8899fe
+interrogate	openclaw/agent-skills	skills/autoreview	0944ef7
 maintain-verification-skill	cursor/plugins	pstack/skills/maintain-verification-skill	6714489
 pr-writing	HugoRCD/hr-folio	skills/pr-writing	1d28b25
 principle-attack-the-premise	cursor/plugins	pstack/skills/principle-attack-the-premise	2f87c85
