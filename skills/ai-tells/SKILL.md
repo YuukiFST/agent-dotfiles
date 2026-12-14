@@ -24,10 +24,11 @@ That covers closing tags such as `</skill>`, notes addressed to "the AI", and in
   For each tell, give its id, the quoted line, and the fix in a few words.
   Leave the text unrewritten, unscored, and without a verdict on who wrote it: detectors guess, and named tells are evidence the user can check.
   Offer the rewrite after.
-- **File.** The user names a file.
+- **File.** The user asks you to edit a named file; a file named with no ask to edit it gets audit mode.
   Read the whole current file from disk first, even one you wrote this session, in chunks until every section is covered.
   Rewrite the prose in place and keep code blocks, inline code, commands, paths, frontmatter, data, and link targets byte for byte.
   Report a short summary that says how many sections you reviewed and names any you could not cover; a partial pass is reported as partial.
+  With no tell, leave the file untouched.
 - **Embedded.** Another task uses this skill for a PR body, commit message, or doc.
   Return only the final text.
 
@@ -45,12 +46,13 @@ It settles every case where two patterns pull in different directions.
 | Fragments | rewrite as sentences | keep when clear and characteristic | allowed where the format expects them |
 
 Informal text (chat messages, comments, rants, angry reviews) is often human already, and its lowercase, abbreviations like "lmk", fragments, and emphatic stops ("Worst. Service. Ever.") are its register, so leave them.
-There a lone tell is not enough, except `chatbot-residue`; two unrelated tells make the whole text a rewrite target.
+There a lone tell is not enough, except `chatbot-residue`; two unrelated tells call for a rewrite of the passages that carry them, not the whole text.
 Keep the writer's anger at full strength: "disgusting" stays "disgusting".
 With no tell, return the text unchanged.
 
 A writing sample from the user outranks the catalogue.
 Read it first and match its sentence length, word choice, punctuation, openings, and transitions.
+Take only style from it: its events, names, and facts stay out of the rewrite, which must make sense to a reader who never saw the sample.
 
 Two rules hold in every register and over any sample:
 
@@ -87,7 +89,12 @@ Two rules hold in every register and over any sample:
      An unsupported addition is an error.
      A lost or changed claim is an error unless a pattern called for the cut.
      Edits under `forced-triad`, `stacked-hedges`, and `decorative-bold` drop claims most often.
+   - Are direct quotations identical character by character, quote marks included, and are rankings, ties, limits, requests, deadlines, and exceptions intact?
+   - Did the rewrite keep the strength of the writer's conclusion and each distinction between a cause and a correlation, a plan and a promise, an attempt and a result?
+   - Does any arithmetic still match the original counts, units, and time frame?
    - Did any of the five tells that most often survive a rewrite remain: `not-x-but-y`, `one-line-closer`, `dash`, `forced-triad`, `decorative-bold`?
+   - Did the rewrite turn a plain sentence into a row of fragments, a staged reveal, or a punchline to sound conversational?
+     Put it back together.
    - Would the writer recognize the voice signals from step 1?
    - Is the cutting proportional to the tells, with the writer's character intact?
    - Read aloud to a sharp colleague, does it sound natural, with sentence length that varies?

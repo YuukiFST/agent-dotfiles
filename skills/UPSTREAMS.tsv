@@ -18,7 +18,7 @@
 # ui-playbook has no rows: it reads a live clone of YuukiFST/ui-playbook, which syncs its own sources.
 ai-copywriter	mikiarlo3/ai-copywriter	.	08b53b1
 ai-tells	akitaonrails/my-skills	humanizer	8a7d0e5
-ai-tells	blader/humanizer	SKILL.md	3e5f816
+ai-tells	blader/humanizer	SKILL.md	8ae163e
 ai-tells	petergyang/no-ai-slop	.	000650b
 ai-tells	cursor/plugins	pstack/skills/unslop	2f87c85
 anatomy	wheresryan22/anatomy	.	1482e84
