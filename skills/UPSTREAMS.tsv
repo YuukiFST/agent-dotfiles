@@ -54,9 +54,9 @@ principle-type-system-discipline	cursor/plugins	pstack/skills/principle-type-sys
 prototype	mattpocock/skills	skills/engineering/prototype	328fd0e
 reframe	cursor/plugins	pstack/skills/reframe	0a7e681
 research	mattpocock/skills	skills/engineering/research	7739eae
-rust-best-practices	morganlinton/BeautifulRust	skills/rust-best-practices	3385ca7
+rust-best-practices	morganlinton/BeautifulRust	skills/rust-best-practices	a67ca6d
 rust-port	morganlinton/BeautifulRust	skills/rust-port	c6f56d2
-rust-review	morganlinton/BeautifulRust	skills/rust-review	3385ca7
+rust-review	morganlinton/BeautifulRust	skills/rust-review	82ade5e
 security-audit	cloudflare/security-audit-skill	skills/security-audit	3073158
 security-audit	gitleaks/gitleaks	config/gitleaks.toml	5f6ec56
 sharpen	cursor/plugins	pstack/skills/sharpen	0a7e681
@@ -77,7 +77,7 @@ writing-for-agents	mattpocock/skills	skills/productivity/writing-for-agents	3216
 youtube-transcript	0xSero/youtube-translate-skill	.	51fa937
 yuu-mode	cursor/plugins	pstack/skills/poteto-mode	dd24b67
 ./skills	cursor/plugins	pstack	eb55343
-./skills	morganlinton/BeautifulRust	skills	3385ca7
+./skills	morganlinton/BeautifulRust	skills	82ade5e
 ./skills	benjitaylor/skills	.	299140f
 ./rtk	rtk-ai/rtk	CHANGELOG.md	0c9ced9	master
 ./mods/quiet-tools	kunchenguid/firstmate	.claude/mods/firstmate-calm	7f80b96
