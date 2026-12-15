@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Install the rtk release pinned in rtk-pin.txt into ~/.local/bin, refusing an archive whose
-# SHA256 differs from the pin. Shared by setup-claude.sh, setup-pi.sh, setup-opencode.sh and
+# SHA256 differs from the pin. Shared by setup-claude.sh, setup-opencode.sh and
 # update-claude.sh; re-running it reinstalls the same pinned build.
 set -euo pipefail
 

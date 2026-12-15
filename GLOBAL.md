@@ -9,7 +9,7 @@ A project's own `CLAUDE.md` / `AGENTS.md` overrides this; scale ceremony to the 
 - **Opening a pull request or editing its description** → the `pr-writing` skill before the first word of the body.
 - **Reviewing or simplifying code** → the `interrogate` skill for a review and `code-simplifier` for a simplification, not the built-in `/code-review` or `/simplify`.
 - **Performance work** (anything slow, laggy, janky or heavy, or "make it faster", on web, desktop, CLI or service) → the `perf-ratchet` skill before the first change: measure, record the baseline, fix, gate.
-  Slow CI goes to `yuu-mode/playbooks/ci-speed.md` instead, under `~/.claude/skills` (Claude Code) or `~/.agents/skills` (pi, OpenCode), read by path without running `/yuu-mode`.
+  Slow CI goes to `yuu-mode/playbooks/ci-speed.md` instead, under `~/.claude/skills` (Claude Code) or `~/.agents/skills` (OpenCode), read by path without running `/yuu-mode`.
 - **Writing a prompt** for a sub-agent, tool or LLM call → `~/.claude/rules/prompting.md`; maintaining a prompt file or CLAUDE.md → also `~/.claude/PROMPT_ENGINEERING.md`.
 
 ## Output

@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
 # One-command install on a fresh Linux/macOS machine: clone this repo, then set up each harness.
 #
-#   # auto: set up every harness already on PATH (claude / pi / opencode)
+#   # auto: set up every harness already on PATH (claude / opencode)
 #   curl -fsSL https://raw.githubusercontent.com/YuukiFST/agent-dotfiles/main/scripts/bootstrap.sh | bash
 #
 #   # pick the harness
-#   curl -fsSL https://raw.githubusercontent.com/YuukiFST/agent-dotfiles/main/scripts/bootstrap.sh | bash -s -- pi
+#   curl -fsSL https://raw.githubusercontent.com/YuukiFST/agent-dotfiles/main/scripts/bootstrap.sh | bash -s -- opencode
 #
 # stacks/ is NEVER downloaded: the clone is a non-cone sparse checkout that excludes it, so the
 # archived stacks cost no disk and cannot leak into a live harness dir. `--full` gets them anyway
 # (needed only by `scripts/stack.sh enable <name>`).
 #
-# Usage: bootstrap.sh [auto|all|claude|pi|opencode] [--full] [--dest DIR] [--ref REF]
+# Usage: bootstrap.sh [auto|all|claude|opencode] [--full] [--dest DIR] [--ref REF]
 set -euo pipefail
 
 repo_url="https://github.com/YuukiFST/agent-dotfiles.git"
@@ -20,11 +20,11 @@ dest="$HOME/agent-dotfiles"
 ref="main"
 full=0
 
-usage() { echo "usage: bootstrap.sh [auto|all|claude|pi|opencode] [--full] [--dest DIR] [--ref REF]" >&2; exit 2; }
+usage() { echo "usage: bootstrap.sh [auto|all|claude|opencode] [--full] [--dest DIR] [--ref REF]" >&2; exit 2; }
 
 while [ $# -gt 0 ]; do
   case "$1" in
-    auto|all|claude|pi|opencode) target="$1"; shift ;;
+    auto|all|claude|opencode) target="$1"; shift ;;
     --full) full=1; shift ;;
     --dest) [ $# -ge 2 ] || usage; dest="$2"; shift 2 ;;
     --ref) [ $# -ge 2 ] || usage; ref="$2"; shift 2 ;;
@@ -80,10 +80,10 @@ else
 fi
 
 case "$target" in
-  all) targets="claude pi opencode" ;;
+  all) targets="claude opencode" ;;
   auto)
     targets=""
-    for t in claude pi opencode; do
+    for t in claude opencode; do
       command -v "$t" >/dev/null 2>&1 && targets="$targets $t"
     done
     ;;
@@ -91,7 +91,7 @@ case "$target" in
 esac
 
 if [ -z "${targets// /}" ]; then
-  echo "no harness found on PATH. Re-run with: bash -s -- pi (or claude / opencode / all)" >&2
+  echo "no harness found on PATH. Re-run with: bash -s -- claude (or opencode / all)" >&2
   exit 1
 fi
 

@@ -19,7 +19,7 @@ Sibling skills mine the same transcripts for other things: `backpass` for instru
 
 Run `node <this skill dir>/scripts/sweep.mjs <repo-root>` (add `--min N` to raise the bar, `--json` for the raw lists).
 It reads `~/.claude/projects/*/*.jsonl` whose `cwd` is the repo or a path under it and counts, in sessions, each file read, each command segment and each `--help` lookup, with up to five transcript ids per item.
-No transcripts (exit 1, a pi or OpenCode machine, a new repo): say so and stop; a CLI built from guesses caches the wrong lookups.
+No transcripts (exit 1, an OpenCode machine, a new repo): say so and stop; a CLI built from guesses caches the wrong lookups.
 
 Done when you hold a list of **habits**: groups of items that serve one intent (`git config user.name` + `git status` + `git worktree list` is one habit, "orient before a commit"), each with its session count and ids.
 
@@ -60,7 +60,7 @@ The before and after numbers come from runs, never from the habit counts.
 3. Read each answer against the truth you can check yourself (the CLI's own output, the files): a cheaper wrong answer is a regression, not a saving.
    An arm worse than the baseline is a finding: read its answer for what the CLI got wrong, fix it with a regression case, and rerun that task.
 
-Needs Claude Code on the machine; on pi or OpenCode, report the measurement as not run.
+Needs Claude Code on the machine; on OpenCode, report the measurement as not run.
 Report the table with its sample size and model; two runs per arm is a sign, not a measurement.
 
 ## Reply

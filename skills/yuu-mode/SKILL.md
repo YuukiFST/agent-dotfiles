@@ -1,6 +1,6 @@
 ---
 name: yuu-mode
-description: "One front door for any task: route the prompt to the best skill or playbook in this kit, then work it to verified evidence. Run as /yuu-mode <task> (pi: /skill:yuu-mode)."
+description: "One front door for any task: route the prompt to the best skill or playbook in this kit, then work it to verified evidence. Run as /yuu-mode <task>."
 disable-model-invocation: true
 metadata:
   opencode/slash: "true"

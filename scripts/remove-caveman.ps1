@@ -3,7 +3,7 @@
 # its marketplace, the OpenCode plugin, the pi extension and the statusline hooks that read its mode.
 # GLOBAL.md's concision rule replaces it: it measured the same output length without the plugin's
 # per-call input cost.
-# Shared by setup-claude.ps1, update-claude.ps1, setup-opencode.ps1 and setup-pi.ps1, so a machine
+# Shared by setup-claude.ps1, update-claude.ps1 and setup-opencode.ps1, so a machine
 # set up while caveman was installed converges on its next setup run. Idempotent.
 # Unix equivalent: scripts/remove-caveman.sh
 $ErrorActionPreference = "Stop"

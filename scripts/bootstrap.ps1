@@ -2,11 +2,11 @@
 <#
 One-command install on a fresh Windows machine: clone this repo, then set up each harness.
 
-  # auto: set up every harness already on PATH (claude / pi / opencode)
+  # auto: set up every harness already on PATH (claude / opencode)
   irm https://raw.githubusercontent.com/YuukiFST/agent-dotfiles/main/scripts/bootstrap.ps1 | iex
 
   # pick the harness (irm | iex cannot take arguments, so wrap it in a scriptblock)
-  & ([scriptblock]::Create((irm https://raw.githubusercontent.com/YuukiFST/agent-dotfiles/main/scripts/bootstrap.ps1))) -Target pi
+  & ([scriptblock]::Create((irm https://raw.githubusercontent.com/YuukiFST/agent-dotfiles/main/scripts/bootstrap.ps1))) -Target opencode
 
 `stacks/` is NEVER downloaded: the clone is a non-cone sparse checkout that excludes it,
 so the archived stacks cost no disk and cannot leak into a live harness dir. Pass -Full to
@@ -14,7 +14,7 @@ get them anyway (needed only by `scripts/stack.sh enable <name>`).
 #>
 param(
   # auto = every harness found on PATH; all = install all three regardless.
-  [ValidateSet("auto", "all", "claude", "pi", "opencode")][string]$Target = "auto",
+  [ValidateSet("auto", "all", "claude", "opencode")][string]$Target = "auto",
   [string]$Dest = (Join-Path $env:USERPROFILE "agent-dotfiles"),
   [string]$Ref = "main",
   [switch]$Full
@@ -75,17 +75,17 @@ if (Test-Path (Join-Path $Dest "stacks")) {
 }
 
 $targets = switch ($Target) {
-  "all" { @("claude", "pi", "opencode") }
+  "all" { @("claude", "opencode") }
   "auto" {
-    @("claude", "pi", "opencode") | Where-Object {
-      switch ($_) { "claude" { Test-Cmd claude } "pi" { Test-Cmd pi } "opencode" { Test-Cmd opencode } }
+    @("claude", "opencode") | Where-Object {
+      switch ($_) { "claude" { Test-Cmd claude } "opencode" { Test-Cmd opencode } }
     }
   }
   default { @($Target) }
 }
 
 if (-not $targets) {
-  throw "no harness found on PATH. Re-run with -Target pi (or claude / opencode / all)."
+  throw "no harness found on PATH. Re-run with -Target claude (or opencode / all)."
 }
 
 foreach ($t in $targets) {

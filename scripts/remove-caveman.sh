@@ -3,7 +3,7 @@
 # its marketplace, the OpenCode plugin, the pi extension and the statusline hooks that read its mode.
 # GLOBAL.md's concision rule replaces it: it measured the same output length without the plugin's
 # per-call input cost.
-# Shared by setup-claude.sh, update-claude.sh, setup-opencode.sh and setup-pi.sh, so a machine set
+# Shared by setup-claude.sh, update-claude.sh and setup-opencode.sh, so a machine set
 # up while caveman was installed converges on its next setup run. Idempotent.
 # Windows equivalent: scripts/remove-caveman.ps1
 set -euo pipefail

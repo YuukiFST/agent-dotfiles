@@ -143,7 +143,7 @@ git -C "$REPO" init -q -b work
 git -C "$REPO" config core.autocrlf false
 sync_home
 # rules/ + 1 mod + core.hooksPath + 1 git hook (its test-*.sh is not live) + 3 files whose live
-# dir exists (no ~/.pi, no ~/.config/opencode) + 1 hook + 2 skills x 2 dirs
+# dir exists (no ~/.config/opencode) + 1 hook + 2 skills x 2 dirs
 expect drift-clean 0 '^summary: 0 drift in 12 targets' -- drift
 # Regression (A/B run on a fresh worktree): a checkout with core.autocrlf=true differs from
 # the live copy only in CR bytes, and byte compare reported ~100 false drifts.

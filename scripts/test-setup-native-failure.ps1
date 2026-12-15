@@ -1,4 +1,4 @@
-# A setup script whose native command fails (npm, claude, pi, opencode, node) must stop with
+# A setup script whose native command fails (npm, claude, opencode, node) must stop with
 # a non-zero exit instead of printing "Done". Each script runs from a temporary scripts/ dir
 # whose sibling scripts (sync-config, install-rtk, ...) are empty stubs, with stub commands on
 # PATH, so nothing reaches the network or this machine's config.
@@ -30,7 +30,7 @@ function Expect([string]$What, [bool]$Ok) {
 # Runs one setup script with every stub command exiting 0 except $FailingCommand.
 function Invoke-Setup([string]$Script, [string]$FailingCommand) {
   Get-ChildItem $StubBin | Remove-Item -Force
-  foreach ($cmd in "npm", "claude", "pi", "opencode", "node") {
+  foreach ($cmd in "npm", "claude", "opencode", "node") {
     $code = if ($cmd -eq $FailingCommand) { 1 } else { 0 }
     Set-Content (Join-Path $StubBin "$cmd.cmd") "@exit /b $code"
   }
@@ -46,13 +46,12 @@ $savedProfile = $env:USERPROFILE; $savedHome = $env:HOME; $savedPath = $env:PATH
 try {
   foreach ($case in @(
       @("setup-claude.ps1", "npm"), @("setup-claude.ps1", "claude"),
-      @("setup-opencode.ps1", "npm"), @("setup-opencode.ps1", "opencode"), @("setup-opencode.ps1", "node"),
-      @("setup-pi.ps1", "npm"), @("setup-pi.ps1", "pi"))) {
+      @("setup-opencode.ps1", "npm"), @("setup-opencode.ps1", "opencode"), @("setup-opencode.ps1", "node"))) {
     $script, $failing = $case
     $run = Invoke-Setup $script $failing
     Expect "$script stops when $failing fails" (($run.Code -ne 0) -and -not $run.Done)
   }
-  foreach ($script in "setup-claude.ps1", "setup-opencode.ps1", "setup-pi.ps1") {
+  foreach ($script in "setup-claude.ps1", "setup-opencode.ps1") {
     $run = Invoke-Setup $script ""
     Expect "$script reaches Done when every command succeeds" (($run.Code -eq 0) -and $run.Done)
   }
