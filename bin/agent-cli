@@ -40,7 +40,7 @@ that exists on this machine:
   hooks/*, mods/<name>/ vs ~/.claude/hooks, ~/.claude/mods (copied over: extras ignored)
   git-hooks/* (minus test-*) vs ~/.claude/git-hooks, and the global core.hooksPath pointing there
   CODING_STANDARDS.md, PROMPT_ENGINEERING.md vs ~/.claude/
-  GLOBAL.md vs ~/.claude/CLAUDE.md, ~/.pi/agent/AGENTS.md, ~/.config/opencode/AGENTS.md
+  GLOBAL.md vs ~/.claude/CLAUDE.md, ~/.config/opencode/AGENTS.md
   skills/<name>/ vs ~/.claude/skills, ~/.agents/skills; names in REMOVED.txt still live
 Text files compare with CRLF folded to LF; files .gitignore drops (__pycache__) are skipped.
 Not covered: settings.json (seeded once, machine-owned) and the rtk config.
@@ -281,7 +281,6 @@ function cmdDrift(json) {
     ['CODING_STANDARDS.md', path.join(claude, 'CODING_STANDARDS.md')],
     ['PROMPT_ENGINEERING.md', path.join(claude, 'PROMPT_ENGINEERING.md')],
     ['GLOBAL.md', path.join(claude, 'CLAUDE.md')],
-    ['GLOBAL.md', path.join(HOME, '.pi', 'agent', 'AGENTS.md')],
     ['GLOBAL.md', path.join(HOME, '.config', 'opencode', 'AGENTS.md')],
     ...hooks.map((f) => [`hooks/${f}`, path.join(claude, 'hooks', f)]),
   ];

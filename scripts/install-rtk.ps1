@@ -1,10 +1,10 @@
 #!/usr/bin/env pwsh
 # Download the rtk release pinned in rtk-pin.txt into ~/.local/bin, refusing a zip whose SHA256
 # differs from the pin, put that dir on the user PATH, and run `rtk init -g`.
-# Shared by setup-claude.ps1, setup-pi.ps1, setup-opencode.ps1 and update-claude.ps1.
+# Shared by setup-claude.ps1, setup-opencode.ps1 and update-claude.ps1.
 # Idempotent: re-running reinstalls the same pinned build.
 #
-# Usage: install-rtk.ps1 [-Agent claude|pi] [-AutoPatch] [-OpenCode]
+# Usage: install-rtk.ps1 [-Agent claude] [-AutoPatch] [-OpenCode]
 param([string]$Agent = "", [switch]$AutoPatch, [switch]$OpenCode)
 $ErrorActionPreference = "Stop"
 

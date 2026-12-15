@@ -2,11 +2,11 @@
 # Copy config (GLOBAL.md, CODING_STANDARDS.md, PROMPT_ENGINEERING.md, skills/, rules/, plus any root payload an active stack adds)
 # from this repo into harness dirs.
 # Shared by setup-* and update-* so "git pull + update" always propagates config.
-# Usage: sync-config.sh claude|cursor|pi|opencode
+# Usage: sync-config.sh claude|cursor|opencode
 set -euo pipefail
 
 repo="$(cd "$(dirname "$0")/.." && pwd)"
-target="${1:?usage: sync-config.sh claude|cursor|pi|opencode}"
+target="${1:?usage: sync-config.sh claude|cursor|opencode}"
 
 prune_stale_skills() { # $1 = dest skills dir — archived stacks + REMOVED.txt, no copy
   mkdir -p "$1"
@@ -59,87 +59,6 @@ sync_skills() { # $1 = dest skills dir — per-skill replace: prunes files remov
 
 sync_rules() { # $1 = dest rules dir — full mirror: rules/ is entirely repo-owned
   replace_dir "$repo/rules" "$1" "$(dirname "$1")/.sync-staging"
-}
-
-sync_pi_agent() {
-  local pi_src="$repo/pi"
-  local agent="$HOME/.pi/agent"
-  [ -d "$pi_src" ] || return 0
-
-  mkdir -p "$agent/extensions"
-  for f in cloak.json tsconfig.json models.json .gitignore; do
-    if [ -f "$pi_src/$f" ]; then
-      cp "$pi_src/$f" "$agent/$f"
-    fi
-  done
-
-  # pi/package.json is for tsc only. Its "type": "module" in ~/.pi/agent made Node load
-  # pi's CommonJS launcher (bin/pi-launcher.js) as ESM (#148); each extension declares
-  # its own type in extensions/<name>/package.json instead. Remove the package.json files
-  # earlier syncs wrote, root first: a root that stays must keep the bin/ override (#150).
-  rm -f "$agent/package.json"
-  rm -f "$agent/bin/package.json"
-
-  python3 - "$pi_src/settings.json" "$agent/settings.json" <<'PY'
-import json
-import sys
-from pathlib import Path
-
-seed_path = Path(sys.argv[1])
-live_path = Path(sys.argv[2])
-seed = json.loads(seed_path.read_text())
-fresh = not live_path.exists()
-live: dict = {}
-if live_path.exists():
-    live = json.loads(live_path.read_text())
-
-# Repo-owned keys — always converge on sync.
-for key in ("theme", "enabledModels"):
-    if key in seed:
-        live[key] = seed[key]
-
-# Machine-specific keys — seed a fresh install only; never overwrite a live choice.
-for key in ("defaultProvider", "defaultModel", "defaultThinkingLevel"):
-    if key in seed and (fresh or key not in live):
-        live[key] = seed[key]
-
-packages: list = []
-seen: set[str] = set()
-for pkg in seed.get("packages", []):
-    key = pkg if isinstance(pkg, str) else pkg["source"]
-    if key in seen:
-        continue
-    seen.add(key)
-    packages.append(pkg)
-live["packages"] = packages
-
-live_path.write_text(json.dumps(live, indent=2) + "\n")
-PY
-
-  for ext in "$pi_src"/extensions/*/; do
-    [ -d "$ext" ] || continue
-    name="$(basename "$ext")"
-    mkdir -p "$agent/extensions/$name"
-    cp -r "$ext/." "$agent/extensions/$name/"
-  done
-
-  # settings.json packages only — never installs archived stacks/ (see stacks/README.md).
-  # A pi that cannot start fails every install below with the same hidden error (#148).
-  if command -v pi >/dev/null 2>&1 && ! pi --version >/dev/null 2>&1; then
-    echo "  warning: pi does not start, packages not installed: $(pi --version 2>&1 | grep -m 1 Error || pi --version 2>&1 | tail -n 1)" >&2
-  elif command -v pi >/dev/null 2>&1; then
-    for pkg in $(python3 - "$pi_src/settings.json" <<'PY'
-import json
-import sys
-from pathlib import Path
-
-for pkg in json.loads(Path(sys.argv[1]).read_text()).get("packages", []):
-    print(pkg if isinstance(pkg, str) else pkg["source"])
-PY
-); do
-      pi install "$pkg" >/dev/null 2>&1 || pi install "$pkg" || true
-    done
-  fi
 }
 
 # ~/.config/opencode — OpenCode reads AGENTS.md there globally (opencode.ai/docs/rules).
@@ -214,8 +133,8 @@ sync_opencode_reviewers() { # $1 = opencode config dir
   echo "  wrote $n interrogate reviewer agent(s) to $dir"
 }
 
-# Every harness shares these. Runs for all targets so the NixOS box (Cursor + pi
-# side by side) converges on the same config no matter which script ran.
+# Every harness shares these. Runs for all targets so a machine with several harnesses
+# converges on the same config no matter which script ran.
 sync_shared() {
   # rules/ live at ~/.claude/rules on EVERY harness — GLOBAL.md's conditional pointers
   # hardcode that path, so it must resolve even where Claude Code is not installed.
@@ -226,21 +145,14 @@ sync_shared() {
   # Same reason; read only when rules/prompting.md's pointer fires.
   cp "$repo/PROMPT_ENGINEERING.md" "$HOME/.claude/PROMPT_ENGINEERING.md"
 
-  # ~/.agents/skills is read natively by both Cursor and pi — one dir, two agents.
-  # (Cursor: cursor.com/docs/skills · pi: packages/coding-agent/docs/skills.md)
+  # ~/.agents/skills is read natively by both Cursor and OpenCode — one dir, two agents.
+  # (Cursor: cursor.com/docs/skills · OpenCode: opencode.ai/docs/skills)
   sync_skills "$HOME/.agents/skills"
 
-  # pi/Cursor boxes often never run sync-config claude; ~/.claude/skills can still hold
+  # OpenCode/Cursor boxes often never run sync-config claude; ~/.claude/skills can still hold
   # archived stack copies (effect, prove). Prune only — no mirror.
   if [ -d "$HOME/.claude/skills" ]; then
     prune_stale_skills "$HOME/.claude/skills"
-  fi
-
-  # pi takes global instructions from ~/.pi/agent/AGENTS.md. Only write when installed,
-  # so a Claude-Code-only box does not grow a stray ~/.pi.
-  if command -v pi >/dev/null 2>&1; then
-    mkdir -p "$HOME/.pi/agent"
-    cp "$repo/GLOBAL.md" "$HOME/.pi/agent/AGENTS.md"
   fi
 
   # rtk reads its config from an OS-specific dir that `rtk config` prints. The repo owns the
@@ -292,12 +204,6 @@ case "$target" in
     # duplicate every skill. Global rules are UI-only (Customize → Rules) and cannot
     # be synced at all — see README.
     sync_shared
-    ;;
-  pi)
-    # Same story: sync_shared already wrote ~/.agents/skills and ~/.pi/agent/AGENTS.md.
-    command -v pi >/dev/null 2>&1 || { echo "pi not on PATH — run setup-pi.sh first" >&2; exit 1; }
-    sync_shared
-    sync_pi_agent
     ;;
   opencode)
     # Same story: sync_shared already wrote ~/.agents/skills, which OpenCode reads natively.

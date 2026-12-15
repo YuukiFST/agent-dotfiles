@@ -1,6 +1,6 @@
 # agent-dotfiles
 
-This repo is the canonical source of the user's harness configuration; the live dirs (`~/.claude`, `~/.agents`, `~/.pi/agent`) change only through `scripts/sync-config.{sh,ps1}`.
+This repo is the canonical source of the user's harness configuration; the live dirs (`~/.claude`, `~/.agents`) change only through `scripts/sync-config.{sh,ps1}`.
 
 `bin/agent-cli check` runs the CI jobs locally: run it before you commit.
 Asked to sync, set up or reach parity: follow `README.md` § Syncing a machine.
@@ -10,4 +10,4 @@ Asked to sync, set up or reach parity: follow `README.md` § Syncing a machine.
   Every skill eval runs on `claude-sonnet-5-5` at `--effort low`, with each prompt naming the skill, so the run measures the body instead of the description.
   A change that needs an eval stays on a local branch until it has one, and so does a change no eval setup covers (a description's triggering), unless the user waives the eval for that change.
   The commit message carries the pass rates per version.
-- **Sensitive paths** for `interrogate` in this repo: `AGENTS.md`, `CLAUDE.md`, `GLOBAL.md` and `rules/` (instructions every session loads), `skills/interrogate/` and `skills/git-workflow/` (the review and merge gate), `hooks/`, `mods/`, `git-hooks/`, `scripts/` and `.github/workflows/` (code run on every machine or in CI), `settings.json` (Claude Code permissions and hooks), `pi/cloak.json` (secret masking), `pi/extensions/` and `rtk/config.toml` (live harness config).
+- **Sensitive paths** for `interrogate` in this repo: `AGENTS.md`, `CLAUDE.md`, `GLOBAL.md` and `rules/` (instructions every session loads), `skills/interrogate/` and `skills/git-workflow/` (the review and merge gate), `hooks/`, `mods/`, `git-hooks/`, `scripts/` and `.github/workflows/` (code run on every machine or in CI), `settings.json` (Claude Code permissions and hooks), `rtk/config.toml` (live harness config).

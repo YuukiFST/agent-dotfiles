@@ -64,7 +64,7 @@ The generic terms `IA`, `AI`, `agente` and `LLM` are **subjects, not attribution
 
 ### 4.3 Enforcement
 
-The `commit-msg` hook alone does not stop it: Cursor injects `Co-authored-by` *after* `git commit`, so in Cursor commit with `scripts/git-safe-commit.sh`, never `git commit`. The real gate is `pre-push`, which blocks any push carrying a forbidden trailer. Hook installation, the `git-safe-commit` invocation, and how to rebuild a commit that already went bad: "Enforcement mechanics" in `git-workflow/SKILL.md` under `~/.claude/skills` (Claude Code) or `~/.agents/skills` (pi, OpenCode, Cursor), which you may read for that section without running the flow.
+The `commit-msg` hook alone does not stop it: Cursor injects `Co-authored-by` *after* `git commit`, so in Cursor commit with `scripts/git-safe-commit.sh`, never `git commit`. The real gate is `pre-push`, which blocks any push carrying a forbidden trailer. Hook installation, the `git-safe-commit` invocation, and how to rebuild a commit that already went bad: "Enforcement mechanics" in `git-workflow/SKILL.md` under `~/.claude/skills` (Claude Code) or `~/.agents/skills` (OpenCode, Cursor), which you may read for that section without running the flow.
 
 ## 5. Shipping a change
 

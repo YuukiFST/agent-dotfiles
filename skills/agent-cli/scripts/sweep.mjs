@@ -23,7 +23,7 @@ const home = norm(os.homedir());
 const projects = path.join(os.homedir(), '.claude', 'projects');
 
 if (!fs.existsSync(projects)) {
-  console.error(`no ${projects}: no Claude Code transcripts on this machine (pi and OpenCode keep none there)`);
+  console.error(`no ${projects}: no Claude Code transcripts on this machine (OpenCode keeps none there)`);
   process.exit(1);
 }
 

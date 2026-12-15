@@ -72,17 +72,6 @@ jobs:
       - name: Run global git hooks sync end-to-end test
         run: pwsh -NoProfile -File scripts/test-sync-git-hooks.ps1
 
-  sync-pi:
-    name: sync-config pi
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-
-      # A package.json synced into ~/.pi/agent reaches pi's CommonJS launcher in bin/
-      # and breaks every pi command on Windows (#148, #150).
-      - name: Run sync-config pi regression test
-        run: bash scripts/test-sync-pi.sh
-
   sync-opencode:
     name: sync-config opencode
     runs-on: ubuntu-latest
@@ -144,7 +133,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
-      # The claude, pi and opencode targets, run twice each against a temporary home.
+      # The claude and opencode targets, run twice each against a temporary home.
       - name: Run sync-config.ps1 end-to-end test
         run: pwsh -NoProfile -File scripts/test-sync-config-windows.ps1
 
@@ -152,7 +141,7 @@ jobs:
       - name: Run sync-config.ps1 replace-on-failure test
         run: pwsh -NoProfile -File scripts/test-sync-replace-on-failure.ps1
 
-      # A failed npm, claude, pi, opencode or node call must stop a setup script before "Done".
+      # A failed npm, claude, opencode or node call must stop a setup script before "Done".
       - name: Run setup native-failure test
         run: pwsh -NoProfile -File scripts/test-setup-native-failure.ps1
 

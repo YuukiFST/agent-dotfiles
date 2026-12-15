@@ -23,7 +23,7 @@ First, read the record of past corrections:
 - the agent instruction files (`AGENTS.md`, `CLAUDE.md`, `.claude/rules/`) and comments that explain workarounds;
 - the user's corrections in this repo's Claude Code transcripts: the `~/.claude/projects/*/*.jsonl` files whose `"cwd"` field is the repo root (`git rev-parse --show-toplevel`) or a path under it, written as the native path JSON-escaped (`C:\\Users\\...` on Windows).
   Hand the transcript sweep to a read-only explore subagent and keep only its list of corrections, each with its transcript id.
-  No matching transcript (no `~/.claude/projects` on a pi or OpenCode machine, or none for this repo): say so in the Reply instead of counting zero corrections.
+  No matching transcript (no `~/.claude/projects` on an OpenCode machine, or none for this repo): say so in the Reply instead of counting zero corrections.
 
 Group the mistakes into classes. A class counts once it has happened twice.
 

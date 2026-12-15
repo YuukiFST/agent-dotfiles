@@ -20,8 +20,6 @@ Write-Host "[2/5] fff MCP and caveman (retired, remove)"
 
 Write-Host "[3/5] npm globals (chrome-devtools-axi, gh-axi, agent-browser)"
 Invoke-Native npm install -g chrome-devtools-axi@latest gh-axi@latest agent-browser@latest
-# Windows runs Claude Code only — pi/Cursor live on the NixOS box and are
-# updated by their own scripts there. Nothing else to refresh here.
 
 Write-Host "[4/5] browser-use"
 & "$PSScriptRoot\install-browser-use.ps1"

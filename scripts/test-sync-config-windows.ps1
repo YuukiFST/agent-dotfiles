@@ -1,8 +1,8 @@
-# End-to-end test for sync-config.ps1, the Windows sync: runs the claude, pi and opencode
+# End-to-end test for sync-config.ps1, the Windows sync: runs the claude and opencode
 # targets twice each against a temporary home holding state an earlier sync or a hand edit
 # left behind, then checks what each live dir holds.
-# Stub pi and rtk commands on PATH keep every write inside the temporary home: the real rtk
-# names a config path under %APPDATA%. Mirrors scripts/test-sync-pi.sh and test-sync-opencode.sh.
+# A stub rtk command on PATH keeps every write inside the temporary home: the real rtk
+# names a config path under %APPDATA%. Mirrors scripts/test-sync-opencode.sh.
 # Run: pwsh -NoProfile -File scripts/test-sync-config-windows.ps1
 $ErrorActionPreference = "Stop"
 
@@ -12,26 +12,20 @@ $Work = Join-Path ([IO.Path]::GetTempPath()) ("sync-windows-" + [guid]::NewGuid(
 $TempHome = Join-Path $Work "home"
 $StubBin = Join-Path $Work "bin"
 $Claude = Join-Path $TempHome ".claude"
-$Agent = Join-Path $TempHome ".pi\agent"
 $OpenCode = Join-Path $TempHome ".config\opencode"
-$PiLog = Join-Path $Work "pi.log"
 
 # State an earlier sync or a hand edit left behind.
 New-Item -ItemType Directory -Force -Path "$Claude\rules", "$Claude\skills\prove", "$TempHome\.agents\skills\prove",
-  "$TempHome\.agents\skills\local-only", "$Agent\bin", "$OpenCode\commands", "$OpenCode\agents", $StubBin | Out-Null
+  "$TempHome\.agents\skills\local-only", "$OpenCode\commands", "$OpenCode\agents", $StubBin | Out-Null
 Set-Content "$Claude\rules\hand-written.md" "gone after a sync"
 Set-Content "$Claude\skills\prove\SKILL.md" "listed in REMOVED.txt"
 Set-Content "$TempHome\.agents\skills\prove\SKILL.md" "listed in REMOVED.txt"
 Set-Content "$TempHome\.agents\skills\local-only\SKILL.md" "kept"
-Set-Content "$Agent\package.json" '{ "type": "module" }'
-Set-Content "$Agent\bin\package.json" '{ "type": "commonjs" }'
-Set-Content "$Agent\settings.json" '{ "defaultModel": "machine-choice", "lastChangelogVersion": "1.0.0" }'
 Set-Content "$OpenCode\AGENTS.md" "hand-written instructions"
 Set-Content "$OpenCode\commands\research.md" "<!-- generated:opencode-skill-command -->"
 Set-Content "$OpenCode\commands\mine.md" "hand-written command"
 Set-Content "$OpenCode\agents\interrogate-reviewer-9.md" "row deleted from reviewers.md"
 
-Set-Content "$StubBin\pi.cmd" "@if `"%1`"==`"install`" echo %* >> `"$PiLog`"`r`n@echo pi stub"
 Set-Content "$StubBin\rtk.cmd" "@echo Config: $TempHome\rtk\config.toml"
 
 $failures = 0
@@ -51,7 +45,7 @@ function Invoke-Sync([string]$Target) {
 
 $savedProfile = $env:USERPROFILE; $savedHome = $env:HOME; $savedPath = $env:PATH
 try {
-  foreach ($target in "claude", "pi", "opencode") {
+  foreach ($target in "claude", "opencode") {
     foreach ($run in 1, 2) { Expect "sync $target run $run exits 0" ((Invoke-Sync $target) -eq 0) }
   }
 
@@ -77,17 +71,6 @@ try {
   Set-Content "$Claude\settings.json" '{ "machine": true }'
   Expect "sync claude over an existing settings.json exits 0" ((Invoke-Sync "claude") -eq 0)
   Expect "an existing settings.json is left alone" ((Get-Content "$Claude\settings.json" -Raw) -match '"machine"')
-
-  # pi
-  Expect "GLOBAL.md lands as ~/.pi/agent/AGENTS.md" (Test-SameFile "GLOBAL.md" "$Agent\AGENTS.md")
-  Expect "no package.json in ~/.pi/agent" (-not (Test-Path "$Agent\package.json"))
-  Expect "no package.json in ~/.pi/agent/bin" (-not (Test-Path "$Agent\bin\package.json"))
-  Expect "pi extensions are copied" (Test-Path "$Agent\extensions\opencode\index.ts")
-  $piSettings = Get-Content "$Agent\settings.json" -Raw | ConvertFrom-Json
-  Expect "a live defaultModel survives the merge" ($piSettings.defaultModel -eq "machine-choice")
-  Expect "a pi-owned key survives the merge" ($piSettings.lastChangelogVersion -eq "1.0.0")
-  Expect "repo-owned enabledModels converge" ($piSettings.enabledModels.Count -gt 0)
-  Expect "settings.json packages are installed through pi" ((Test-Path $PiLog) -and ((Get-Content $PiLog -Raw) -match 'install npm:pi-codex-goal'))
 
   # opencode
   Expect "GLOBAL.md lands as ~/.config/opencode/AGENTS.md" (Test-SameFile "GLOBAL.md" "$OpenCode\AGENTS.md")
