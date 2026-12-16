@@ -112,11 +112,15 @@ Drive Chrome with `chrome-devtools-axi`; take flags from `chrome-devtools-axi <c
 
 ```bash
 chrome-devtools-axi open <url>
-chrome-devtools-axi emulate --viewport "390x844x3,mobile,touch" --network "Slow 4G" --cpu 4
+chrome-devtools-axi emulate --viewport "412x823x1.75,mobile,touch" --network "Slow 4G" --cpu 4 --user-agent "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36"
 chrome-devtools-axi perf-start --no-auto-stop     # reloads the page: cold-load trace
 chrome-devtools-axi wait 8000
 chrome-devtools-axi perf-stop --file trace.json.gz
 ```
+
+These are Lighthouse's mobile device values, the ones PageSpeed Insights uses.
+Without `--user-agent` the page still sees desktop `HeadlessChrome`, and a site that picks its template by user agent serves the desktop page into a phone viewport.
+`--cpu` slows this host, so the phone it stands for depends on the host: read the rate's result once per machine, per [inp.md](references/inp.md#cpu-rate).
 
 Tool gotchas, seen in a real run:
 
