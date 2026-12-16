@@ -251,6 +251,16 @@ jobs:
       - name: Run the pr-babysit end-to-end tests
         run: node --test skills/pr-babysit/scripts/babysit.test.mjs
 
+  youtube-transcript:
+    name: youtube-transcript
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      # A stub yt-dlp serves the tracks, so the job needs no network.
+      - name: Run the region language regression test
+        run: bash scripts/test-regression-youtube-region-language.sh
+
   agent-cli:
     name: agent-cli
     runs-on: ubuntu-latest

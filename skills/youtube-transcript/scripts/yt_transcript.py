@@ -98,10 +98,11 @@ def write_transcript(path: Path, info, cues):
 
 
 def ytdlp_command():
-    if shutil.which("yt-dlp"):
-        return ["yt-dlp"]
-    if shutil.which("uvx"):
-        return ["uvx", "yt-dlp"]
+    # Windows starts a .cmd shim only from its full path
+    if found := shutil.which("yt-dlp"):
+        return [found]
+    if found := shutil.which("uvx"):
+        return [found, "yt-dlp"]
     sys.exit("error yt-dlp not found: install it (`uv tool install yt-dlp`, `pipx install yt-dlp`) and rerun")
 
 
@@ -133,12 +134,13 @@ def fetch_captions(vid, tmp: Path, src):
     want = src if src != "auto" else (lang if lang not in ("NA", "None", "") else None)
     if src == "auto" and (want or not any(tmp.glob(f"{vid}.*.json3"))):
         # a video with no declared language and no *-orig track can still carry manual subtitles
-        manual_langs = f"{want}(-.*)?" if want else "all,-live_chat"
+        manual_langs = f"{want}(-.*)?,{want.split('-')[0]}" if want else "all,-live_chat"
         ytdlp("-q", "--skip-download", "--no-simulate", "--write-subs", "--sub-langs", manual_langs,
               "--sub-format", "json3", "-o", str(tmp / "%(id)s.%(ext)s"), url)
     files = sorted(tmp.glob(f"{vid}.*.json3"))
     code = lambda f: f.name.split(".")[-2]
-    in_lang = lambda c: want is None or c == want or c.startswith(want + "-")
+    # a video that declares en-US can name its tracks en
+    in_lang = lambda c: want is None or c == want or c.startswith(want + "-") or want.startswith(c + "-")
     manual = [f for f in files if not code(f).endswith("-orig") and in_lang(code(f))]
     if want is None:  # manual tracks of unknown origin: English over alphabetical order
         manual.sort(key=lambda f: not code(f).startswith("en"))
