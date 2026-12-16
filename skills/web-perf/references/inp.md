@@ -4,7 +4,13 @@ Read when field INP is poor, an interaction trace shows a slow interaction, a la
 
 A load trace has no INP.
 Record one with `chrome-devtools-axi perf-start --no-reload --no-auto-stop`, perform the interaction (`click`, `type`, `press`), then `perf-stop`, and query `perf-insight NO_NAVIGATION INPBreakdown`.
-Use a representative CPU profile (`emulate --cpu 4` for mid-range mobile).
+
+## CPU rate
+
+`emulate --cpu 4` is Lighthouse's default and a mid-tier phone only on some hosts.
+Once per machine, after `emulate`, run `chrome-devtools-axi lighthouse --device mobile --output-dir <dir>` and read `environment.benchmarkIndex` in `report.json`: about 1000 is a mid-tier phone, 264 a low-tier one.
+On an i7-9700F, `--cpu 2` read 840 and `--cpu 4` read 440.
+Pick the rate that lands on the phone you mean, and record the index beside the rate.
 
 ## Diagnose the phase first
 

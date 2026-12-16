@@ -108,9 +108,11 @@ Rendering stays identical unless the user approves a change, so `font-display` a
 
 ```html
 <style>/* proven above-the-fold rules */</style>
-<link rel="preload" href="/styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="stylesheet" href="/styles.css" media="print" onload="this.onload=null;this.media='all'">
 <noscript><link rel="stylesheet" href="/styles.css"></noscript>
 ```
+
+The `media` swap loads the full sheet at lowest priority; `rel=preload as=style` loads it at the highest, against the LCP image.
 
 ## Client rendering
 
@@ -149,5 +151,5 @@ Use it after the current page is fixed, for predictable same-origin journeys.
 
 - Each prerender costs roughly a full page load: scope `where`, exclude logout and checkout, start conservative, and measure hit rate, bytes, and server load.
 - Analytics and other load side effects fire at prerender time; gate them on `document.prerendering` and the `prerenderingchange` event.
-- Chromium only; other browsers ignore the script.
+- Chrome and Edge run prefetch and prerender; Safari 27.3+ runs `prefetch` rules only, so a prefetch rule adds iOS traffic to the server load ([MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script/type/speculationrules)).
 - Timing source: [Chrome prerender docs](https://developer.chrome.com/docs/web-platform/prerender-pages#eagerness).

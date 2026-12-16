@@ -62,9 +62,9 @@ Read time from the language's monotonic clock and convert to integer microsecond
 | C, C++ | `std::chrono::steady_clock`, `QueryPerformanceCounter`, `clock_gettime(CLOCK_MONOTONIC)` | below 1 us |
 | Node, Electron main | `process.hrtime.bigint()` | below 1 us |
 | Go, .NET, Python | `time.Since`, `Stopwatch`, `time.perf_counter_ns()` | below 1 us |
-| Webview or browser JS | `performance.now()` | 100 us, or 5 us on a cross-origin isolated page (MDN, "High precision timing") |
+| Webview or browser JS | `performance.now()` | Chromium (WebView2, Electron): 100 us, or 5 us on a cross-origin isolated page. WebKit (Safari, Tauri on macOS and Linux): 1,000 us unless isolated |
 
-Give a metric timed in webview JS `resolution: 100`, or take the timestamp on the native side.
+Give a metric timed in webview JS its engine's step as `resolution` (100, or 1000 in WebKit), or take the timestamp on the native side.
 A timer around a function call measures the function; a metric the user feels starts at the input or the launch and ends at the frame.
 
 ### Launch, quit and in-app scenarios
