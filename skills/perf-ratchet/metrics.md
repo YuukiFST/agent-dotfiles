@@ -41,7 +41,7 @@ These are the numbers the gate holds; finding why one is bad is `web-perf`'s aud
 
 | Area | Metrics | What | Source |
 |------|---------|------|--------|
-| Loading | `<route>.lcp_us`, `<route>.ttfb_us`, `<route>.cls` (unit `score`) | Core Web Vitals and time to first byte on a cold load | `web-perf` lab trace, median of 3 |
+| Loading | `<route>.lcp_us`, `<route>.ttfb_us`, `<route>.cls` (unit `score`); in a single-page app also `<route>.soft_lcp_us` | Core Web Vitals and time to first byte on a cold load; LCP of the route opened by a click inside the app | `web-perf` lab trace, median of 3 |
 | Interaction | `<flow>.inp_us` | The main interaction to its next paint | Interaction trace |
 | Bytes (`stable`) | `<route>.js_kb`, `<route>.css_kb`, `<route>.font_kb`, `<route>.image_kb`, `<route>.video_kb`, `<route>.requests` | Compressed bytes of the built files the route loads, and its request count | Built output, per the Sizes recipe; network log for the count |
 | Main thread | `<route>.long_tasks`, `<route>.blocking_us` | Tasks over 50,000 us during load, and the sum of their time past 50,000 us | Long tasks of the load trace |

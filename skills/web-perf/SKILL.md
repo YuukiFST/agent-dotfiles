@@ -2,6 +2,9 @@
 name: web-perf
 description: Diagnose why a website is slow - slow loads, Core Web Vitals (LCP, INP, CLS), Lighthouse, sluggish interactions, layout shifts, heavy bundles, web fonts, memory, dropped frames and slow API calls. perf-ratchet calls it for the web diagnosis inside its cycle; use it directly only to audit a URL whose code you cannot change. Making a site faster starts at perf-ratchet.
 license: Apache-2.0 AND MIT (see LICENSE)
+metadata:
+  tested-with: "claude-code claude-sonnet-5-5:low"
+  tested-on: "2026-12-16"
 ---
 <!-- Source: https://github.com/cloudflare/skills/tree/main/skills/web-perf and addyosmani/web-quality-skills (notices in LICENSE); description routes tie cases to sibling skills -->
 
@@ -121,8 +124,13 @@ Tool gotchas, seen in a real run:
 - `open` followed by "No page is currently selected": run `pages`, then `selectpage <id>`.
 - The summary truncates near 10k characters and can cut off the insight list. Query insight names from the phase 4 table directly.
 
-INP needs an interaction, so a load trace has none.
-Trace it with `perf-start --no-reload --no-auto-stop`, perform the interaction (`click`, `type`, `press`), then `perf-stop`.
+INP needs an interaction, and so does a route change inside a single-page app (a soft navigation): a load trace has neither.
+Trace them with `perf-start --no-reload --no-auto-stop`, perform the interaction (`click`, `type`, `press`), then `perf-stop`.
+From Chrome 151, the route a click opened gets its own insight set with its own LCP.
+
+A pasted URL shows a first visit that skips the links leading there.
+When the page sits behind others (category, checkout, account), or field data is worse than the cold trace, also trace it the way users arrive: click through from the entry page with the cache warm, consent answered and its state filled (an item in the cart, a login).
+Check the document requests on that path for redirects the pasted URL never hits.
 
 Record the conditions with every lab number: final URL and state, Chrome and tool version, viewport, CPU and network throttling, cold or warm cache, auth, consent, and experiment state.
 Before a decision on a headline lab metric, run three equivalent traces and report the median and range.
@@ -135,7 +143,7 @@ No browser available: run the project's Lighthouse CLI version and keep the JSON
 
 ### 4 Insights
 
-Run `chrome-devtools-axi perf-insight <set-id> <name>` with the set id from the summary: `NAVIGATION_0` for a reload trace, `NO_NAVIGATION` for an interaction trace.
+Run `chrome-devtools-axi perf-insight <set-id> <name>` with the set id from the summary: `NAVIGATION_0` for a reload trace, `NO_NAVIGATION` for an interaction trace, `NAVIGATION_1` for the route a soft navigation opened.
 Query only insights tied to a failing or suspicious metric, then read the reference for that metric.
 
 | Insight | Metric | Look for | Reference |
