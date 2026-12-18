@@ -1,6 +1,9 @@
 ---
 name: perf-ratchet
 description: "The one entry for performance work on any app (web, desktop, CLI, game, service), measured in microseconds: page load and Web Vitals, launch, quit, typing, scrolling, idle RAM and CPU, FPS, instruction count, bundle size, with committed per-machine baselines that no change may regress and improvements become the new baseline. Use for anything slow, laggy, janky or heavy, to make an app or site faster, to set up baselines or a gate, when a project has .perf/ratchet.json and a change touches performance, to prove a change made nothing slower, or to choose a data-layout change or remove a cache in a hot path."
+metadata:
+  tested-with: "claude-code claude-sonnet-5-5:low"
+  tested-on: "2026-12-18"
 ---
 
 # Performance ratchet
@@ -29,6 +32,7 @@ Run it from the project; it finds `.perf/` in the working directory or a parent.
 - **Monotonic clock:** read time from the clock [metrics.md](metrics.md) names for the language; a wall clock (`Date.now()`) ticks in milliseconds and jumps.
 - **Name the event, not the wish:** an id says what the code observed (`first_frame_us` is the frame handed to the compositor), and each metric has a start event, an end event and a fixed fixture.
 - **Declare the resolution:** a metric whose source cannot see below some step (a webview clock, CPU-time ticks, a display refresh) carries that step as `resolution`, and the gate treats a smaller change as flat.
+- **Time only the work:** fixture generation, setup and I/O stay outside the timed region. Read a benchmark you did not write before you trust its number or optimize against it.
 - **Count work where you can:** file calls per 100 keystrokes is the same number on every run, so it catches what a timing hides in noise.
 - **Speedups come from the report:** quote "5.9x faster" from the `Speedup` and `Since first` columns, which stay empty for a change inside the threshold.
 
@@ -73,7 +77,7 @@ Done when the metric the user cares about improved in `check` and no other metri
 1. Measure first: the baseline is the `check` before any change.
 2. Attribute: split the slow metric into spans and counts until one part owns most of it; a profile or trace names the hot code inside that part.
 3. One change, `measure`, `check`, keep it or revert it.
-   Launch work: [launch.md](launch.md). A hot path, or about to add a cache: [techniques.md](techniques.md). A web page: the `web-perf` audit.
+   Launch work: [launch.md](launch.md). A hot path, a fast path for the common input, or about to add a cache: [techniques.md](techniques.md). A web page: the `web-perf` audit.
 4. Repeat from 2 on the next largest part.
 
 ## Gate a change
