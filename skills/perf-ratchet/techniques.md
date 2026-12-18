@@ -34,6 +34,13 @@ Each line names the metric that should move: if it doesn't, revert.
 
 In JavaScript, typed arrays (`Float64Array`, `Uint32Array`) give struct of arrays and index links without per-object overhead.
 
+## Fast path for the common input
+
+When most inputs make the general path a no-op (a decode with nothing to decode, a one-byte varint, a short ASCII string), test for that case first and skip the general path.
+
+- Write in the commit body why the check implies the general path's result (a string without `%` holds no escape), and add a test one step past the check: the escape in the last position, a length at the limit.
+- Keep the general path in its own function: a fast path added inline can push the function past the compiler's inlining limit and gain nothing.
+
 ## I/O and database
 
 Data layout moves CPU and memory; these changes move wait time.
