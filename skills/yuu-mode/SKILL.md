@@ -89,6 +89,7 @@ A casual question or one-line answer gets answered directly, with no route line,
 | Security review or audit of existing code | `security-audit` |
 | Survey a codebase and write plans for other agents | `improve` |
 | Measure whether a change to a user-invoked skill or a playbook alters agent behavior | `playbooks/eval.md` |
+| Build or review an eval, a grader or an LLM judge, or decide what a pass-rate difference supports, for a prompt, skill, agent, tool description or LLM-backed feature | `eval-playbook` |
 
 ### Write
 
