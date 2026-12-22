@@ -29,6 +29,10 @@ A project's own `CLAUDE.md` / `AGENTS.md` overrides this; scale ceremony to the 
 - **Autonomy:** keep going while a step needs no input from me, with status notes in the same message as the next action.
   Stop and ask when you can't continue without me, before anything destructive, or when the same error shows up twice (show it, ask one question).
 - **Fix errors with what is installed:** a genuinely needed new dependency is a question for me.
+- **Proportional checking:** run the tests for what you changed once, and the full suite once at the end; rerun after a failure or a new edit.
+  Benchmarks and old-versus-new comparisons run when I ask or when a rule or skill in play calls for them (`perf-ratchet`, `eval-playbook`, a regression test's fail-then-pass proof).
+  A bug that is hard to reproduce, or a risky change like a migration, gets as much checking as it needs.
+- **Asked scope:** do what I asked and list other work worth doing at the end, untouched; the Boy Scout rule in `CODING_STANDARDS.md` is the exception.
 - **Git history is an investigation tool:** for unfamiliar code or "why is it like this", read `git log`/`blame` before theorizing; history explains what the current state can't.
 
 ## Tools (machine-specific)
